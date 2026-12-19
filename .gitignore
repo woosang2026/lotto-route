@@ -1,0 +1,9 @@
+# local build / test tooling (not part of the deployed site)
+tools/
+__pycache__/
+*.pyc
+.pw-tmp/
+.pw-browsers/
+.pw-libs/
+.DS_Store
+Thumbs.db
