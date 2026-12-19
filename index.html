@@ -434,6 +434,90 @@ svg{display:block}
 .rc-learn-row.down .rc-learn-delta{color:#fca5a5}
 .rc-learn-rank{margin-left:auto;font-size:9.5px;color:var(--dim)}
 .rc-learn-pattern{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1);font-size:10px;color:var(--muted);line-height:1.45;word-break:keep-all}
+/* ---------- 추천 금액 · 당첨금 · 손익 / 누적 종합 분석 / 주간 진단 로그 ---------- */
+.rc-sum-cell.rc-settle{grid-column:1 / -1;padding:11px 12px 10px}
+.rc-settle-cap{display:block;font-size:10px;font-weight:700;color:var(--dim)}
+.rc-settle-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.rc-settle-item em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:var(--dim)}
+.rc-settle-item strong{display:block;margin-top:1px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.rc-settle-item small{display:block;margin-top:1px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-settle-item .rc-settle-prize.win{color:var(--gold)}
+.rc-settle-item .rc-settle-prize.zero{color:var(--muted)}
+.rc-settle-net{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.12);font-size:10.5px;font-weight:700;color:var(--dim)}
+.rc-settle-net strong{font-size:14px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rc-settle-net.profit strong{color:#8fe7c7}
+.rc-settle-net.loss strong{color:#fca5a5}
+.rc-settle-net.even strong{color:var(--text-2)}
+.rc-settle-net.unknown strong{color:var(--muted);font-size:11.5px}
+.rc-rep-set-money-row{display:flex;align-items:center;gap:6px;margin:-2px 3px 8px;font-size:10px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rc-rep-set-money{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-rep-set-net{margin-left:auto;flex:none;font-size:10px;font-weight:800;white-space:nowrap}
+.rc-rep-set-net.profit{color:#8fe7c7}
+.rc-rep-set-net.loss{color:#fca5a5}
+.rc-rep-set-net.even{color:var(--muted)}
+.rc-rep-set-net.unknown{color:var(--muted);font-weight:700}
+.rc-rep-game-prize{margin-top:7px;display:flex;justify-content:flex-end}
+.rc-game-prize{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:rgba(251,191,36,.11);border:1px solid rgba(251,191,36,.3);font-size:9.5px;font-weight:800;color:#f6d58a;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.rc-game-prize.unknown{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.rc-hist-total{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 7px;padding:6px 10px;border-radius:999px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.22);font-size:10.5px;font-weight:700;color:#9fe9cd;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rc-hist-total[hidden]{display:none}
+.rc-hist-total-net{margin-left:auto;flex:none;font-weight:800;white-space:nowrap}
+.rc-hist-total-net.profit{color:#8fe7c7}
+.rc-hist-total-net.loss{color:#fca5a5}
+.rc-hist-total-net.even{color:var(--text-2)}
+.rc-hist-total-net.unknown{color:var(--muted)}
+.rc-hist-settle{display:flex;align-items:center;gap:6px;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.09);font-size:10.5px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rc-hist-money{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-hist-net{margin-left:auto;flex:none;font-weight:800;white-space:nowrap}
+.rc-hist-net.profit{color:#8fe7c7}
+.rc-hist-net.loss{color:#fca5a5}
+.rc-hist-net.even{color:var(--muted)}
+.rc-hist-net.unknown{color:var(--muted);font-weight:700}
+.rc-cumul,.rc-weekly{margin:18px 16px 0}
+.rc-cumul[hidden],.rc-weekly[hidden]{display:none}
+.rc-cumul #rcCumulBody .rc-cumul-box-title{display:none}
+.rc-cumul #rcCumulBody .rc-cumul-stats{margin-top:0}
+.rc-cumul-box{padding:12px 13px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.rc-cumul-box-title{font-size:11px;font-weight:800;color:#8fe7c7;letter-spacing:.02em}
+.rc-cumul-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.rc-cumul-cell{padding:8px 9px;border-radius:var(--r-sm);background:rgba(10,18,16,.45);border:1px solid rgba(255,255,255,.07)}
+.rc-cumul-cell span{display:block;font-size:9.5px;font-weight:700;color:var(--dim)}
+.rc-cumul-cell strong{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-cumul-cell strong.win{color:var(--gold)}
+.rc-cumul-hit{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rc-cumul-hit strong{color:var(--text-2);font-weight:800}
+.rc-cumul-hit em{font-style:normal;font-weight:700;color:var(--muted)}
+.rc-cumul-hit .rc-cumul-net{margin-left:auto;font-weight:700;color:var(--dim);white-space:nowrap}
+.rc-cumul-net b{font-weight:800}
+.rc-cumul-net.profit b{color:#8fe7c7}
+.rc-cumul-net.loss b{color:#fca5a5}
+.rc-cumul-net.even b{color:var(--text-2)}
+.rc-cumul-net.unknown b{color:var(--muted)}
+.rc-cumul-board-title{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.1);font-size:10px;font-weight:800;color:var(--dim);letter-spacing:.03em}
+.rc-cumul-board{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.rc-cumul-row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:var(--r-sm);background:rgba(10,18,16,.42);border:1px solid rgba(255,255,255,.05);font-size:10.5px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums}
+.rc-cumul-row.top{border-color:rgba(251,191,36,.28);background:linear-gradient(180deg,rgba(251,191,36,.07),rgba(18,30,26,.5))}
+.rc-cumul-main{min-width:0;word-break:keep-all}
+.rc-cumul-main b{color:var(--gold);font-weight:800}
+.rc-cumul-meta{margin-left:auto;flex:none;font-size:9.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.rc-rep-cumul{margin-top:14px}
+.rc-rep-cumul .rc-cumul-box{box-shadow:none;background:rgba(18,30,26,.6)}
+.rc-weekly-list{display:flex;flex-direction:column;gap:8px}
+.rc-week{padding:11px 12px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.rc-week-head{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.rc-week-round{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.rc-week-date{font-size:10px;color:var(--dim)}
+.rc-week-badge{margin-left:auto;flex:none;font-size:10px;font-weight:800;color:var(--muted);padding:2px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.rc-week-badge.win{color:var(--gold);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.26)}
+.rc-week-line{display:flex;align-items:flex-start;gap:7px;margin-top:5px}
+.rc-week-tag{flex:none;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.rc-week-tag.diag{color:#fca5a5;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.28)}
+.rc-week-tag.adj{color:#8fe7c7;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.28)}
+.rc-week-line p{margin:0;min-width:0;font-size:11px;line-height:1.5;color:var(--text-2);letter-spacing:-.01em;word-break:keep-all}
+.rc-week-more{width:100%;height:36px;margin-top:2px;border-radius:var(--r-md);background:var(--surface);border:1px dashed rgba(16,185,129,.3);font-size:11.5px;font-weight:700;color:#8ce8c7}
+.rc-rep-journal{margin-top:14px}
+.rc-rep-journal .rc-week{box-shadow:none;background:rgba(18,30,26,.6)}
+
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -631,14 +715,25 @@ svg{display:block}
 
     <button type="button" class="rc-check" id="rcCheck" hidden>📊 당첨 발표 확인 · 분석 &amp; 리셋</button>
 
+    <section class="rc-cumul" id="rcCumul" hidden aria-label="누적 종합 분석">
+      <div class="pick-cap">📈 누적 종합 분석</div>
+      <div id="rcCumulBody"></div>
+    </section>
+
+    <section class="rc-weekly" id="rcWeekly" hidden aria-label="주간 누적 분석">
+      <div class="pick-cap">📈 주간 누적 분석</div>
+      <div class="rc-weekly-list" id="rcWeeklyList"></div>
+    </section>
+
     <section class="rc-history" id="rcHistory" hidden aria-label="지난 회차 분석">
       <div class="pick-cap">지난 회차 분석</div>
+      <div class="rc-hist-total" id="rcHistTotal" hidden></div>
       <div id="rcHistoryList"></div>
     </section>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="foot" id="foot">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1254회<span class="ver-tag" id="appVer">v1.6</span></footer>
+  <footer class="foot" id="foot">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1254회<span class="ver-tag" id="appVer">v1.7</span></footer>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="tab-btn on" data-tab="route" role="tab" aria-selected="true">
@@ -674,7 +769,7 @@ var NOMINATIM = 'https://nominatim.openstreetmap.org';
 var PHOTON = 'https://photon.komoot.io/api/';
 var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 var APP_URL = 'https://woosang2026.github.io/lotto-route/';
-var APP_VERSION = 'v1.6';
+var APP_VERSION = 'v1.7';
 var SAMPLE_PRESETS = [
   {o:'모란역', d:'잠실역'},
   {o:'분당', d:'잠실'},
@@ -1678,6 +1773,8 @@ var rcOptToggle = $('rcOptToggle'), rcOptPanel = $('rcOptPanel'), rcOptCur = $('
 var rcPinGrid = $('rcPinGrid'), rcExcGrid = $('rcExcGrid'), rcPinnedCount = $('rcPinnedCount'), rcExcludedCount = $('rcExcludedCount');
 var rcGames = $('rcGames'), rcGameList = $('rcGameList'), rcGamesCount = $('rcGamesCount');
 var rcCheck = $('rcCheck'), rcHistory = $('rcHistory'), rcHistoryList = $('rcHistoryList');
+var rcCumul = $('rcCumul'), rcCumulBody = $('rcCumulBody'), rcWeekly = $('rcWeekly'), rcWeeklyList = $('rcWeeklyList'), rcHistTotal = $('rcHistTotal');
+var weeklyOpen = false;
 var rcSheet = $('rcSheet'), rcSheetBody = $('rcSheetBody');
 var rcLearnPill = $('rcLearnPill'), rcLearnPillTxt = $('rcLearnPillTxt'), rcLearnReset = $('rcLearnReset');
 
@@ -1798,7 +1895,7 @@ function defaultLearned(){
   return {
     count: 0, rounds: [], weights: w, scores: {}, totals: {},
     pattern: {oddAvg: 3, highAvg: 2, sumAvg: 138, sumMin: null, sumMax: null, samples: 0},
-    top: null, topWeight: 1, lastRound: null, updatedAt: 0
+    top: null, topWeight: 1, lastRound: null, updatedAt: 0, journal: []
   };
 }
 function clampWeight(w){ return Math.max(0.5, Math.min(2.0, Math.round(w * 100) / 100)); }
@@ -1830,6 +1927,33 @@ function sanitizeLearned(raw){
   }
   L.lastRound = L.rounds.length ? L.rounds[L.rounds.length - 1] : null;
   L.updatedAt = Number(raw.updatedAt) || 0;
+  if(Array.isArray(raw.journal)){
+    var seenJournal = {};
+    L.journal = raw.journal.filter(function(e){
+      if(!e || typeof e !== 'object' || !isFinite(e.round)) return false;
+      var r = Number(e.round);
+      if(seenJournal[r]) return false;
+      if(typeof e.diagnosis !== 'string' || typeof e.adjustment !== 'string') return false;
+      seenJournal[r] = 1;
+      return true;
+    }).map(function(e){
+      var ch = Array.isArray(e.changes) ? e.changes.filter(function(c){ return c && typeof c.strategy === 'string'; }).map(function(c){
+        return {strategy: String(c.strategy), before: Number(c.before) || 1, after: Number(c.after) || 1, delta: Number(c.delta) || 0, avg: Number(c.avg) || 0, bestRank: Number(c.bestRank) || 0};
+      }) : [];
+      var pat = null;
+      if(e.pattern && typeof e.pattern === 'object'){
+        pat = {oddAvg: Number(e.pattern.oddAvg) || 3, highAvg: Number(e.pattern.highAvg) || 2, sumAvg: Number(e.pattern.sumAvg) || 138,
+          sumMin: e.pattern.sumMin == null ? null : Number(e.pattern.sumMin), sumMax: e.pattern.sumMax == null ? null : Number(e.pattern.sumMax), samples: Number(e.pattern.samples) || 0};
+      }
+      return {
+        round: Number(e.round), date: typeof e.date === 'string' ? e.date : drawDateStr(Number(e.round)),
+        diagnosis: e.diagnosis, adjustment: e.adjustment,
+        totalHits: Number(e.totalHits) || 0, totalNumbers: Number(e.totalNumbers) || 0, hitRate: Number(e.hitRate) || 0,
+        bestRank: Number(e.bestRank) || 0, winGames: Number(e.winGames) || 0, spent: Number(e.spent) || 0,
+        changes: ch, pattern: pat, createdAt: Number(e.createdAt) || 0
+      };
+    }).sort(function(a, b){ return a.round - b.round; });
+  }
   var top = null, tw = -1;
   STRATEGIES.forEach(function(s){ var w = L.weights[s]; if(w > tw){ tw = w; top = s; } });
   L.top = L.count >= 1 ? top : null; L.topWeight = L.count >= 1 ? tw : 1;
@@ -1845,6 +1969,130 @@ function recordExtraDraw(round, numbers, bonus, dateStr){
   lotto.extraDraws.sort(function(a, b){ return Number(a.round) - Number(b.round); });
   state.extraDraws = lotto.extraDraws;
   return rec;
+}
+function jsRound1(x){ return Math.round(x * 10) / 10; }
+function consecPairsOf(nums){
+  var a = (nums || []).slice().sort(function(x, y){ return x - y; }), c = 0;
+  for(var i = 1; i < a.length; i++){ if(a[i] === a[i - 1] + 1) c++; }
+  return c;
+}
+function gameStatsForGames(games){
+  var n = (games || []).length || 1, sum = 0, high = 0, low = 0, odd = 0, consecPairs = 0;
+  (games || []).forEach(function(g){
+    var a = (g && g.n ? g.n.slice() : []).sort(function(x, y){ return x - y; });
+    for(var i = 0; i < a.length; i++){
+      sum += a[i];
+      if(a[i] >= 32) high++;
+      if(a[i] <= 15) low++;
+      if(a[i] % 2) odd++;
+      if(i > 0 && a[i] === a[i - 1] + 1) consecPairs++;
+    }
+  });
+  return {sumAvg: Math.round(sum / n), highAvg: jsRound1(high / n), lowAvg: jsRound1(low / n), oddAvg: jsRound1(odd / n), consecPairs: consecPairs};
+}
+function buildDiagnosis(report){
+  var actual = report.takeaway || {};
+  var games = report.games || [];
+  var gs = gameStatsForGames(games);
+  var actualConsec = consecPairsOf(report.numbers || []);
+  var actualTxt = '실제 당첨은 합계 ' + actual.sum + ' · 홀짝 ' + actual.odd + ':' + actual.even + ' · 고번호(32~45) ' + actual.high + '개' + (actualConsec ? ' · 연속수 ' + actualConsec + '쌍' : '') + '였어요.';
+  var bias;
+  if(gs.highAvg + 0.5 <= actual.high) bias = '고번호가 부족했어요';
+  else if(gs.highAvg - 0.5 >= actual.high) bias = '고번호가 과했어요';
+  else if(gs.lowAvg >= 3.5 && actual.low <= 1) bias = '저번호(1~15)에 치우쳤어요';
+  else if(gs.sumAvg <= actual.sum - 12) bias = '합계가 낮았어요';
+  else if(gs.sumAvg >= actual.sum + 12) bias = '합계가 높았어요';
+  else if(Math.abs(gs.oddAvg - actual.odd) >= 1) bias = gs.oddAvg > actual.odd ? '홀수에 치우쳤어요' : '짝수에 치우쳤어요';
+  else bias = '실제 당첨 패턴과 비슷했어요';
+  var recTxt = '추천 ' + games.length + '게임은 평균 합계 ' + gs.sumAvg + ' · 고번호 ' + gs.highAvg.toFixed(1) + '개 · 저번호(1~15) ' + gs.lowAvg.toFixed(1) + '개로 ' + bias + '.';
+  var strats = (report.strategies || []).slice().sort(function(a, b){ return (b.avg - a.avg) || (b.hits - a.hits) || (a.strategy < b.strategy ? -1 : 1); });
+  var stratTxt;
+  if(strats.length){
+    var top = strats[0], bot = strats[strats.length - 1];
+    stratTxt = '최고 적중은 ' + top.strategy + '(평균 ' + Number(top.avg).toFixed(1) + '개)' +
+      (strats.length > 1 ? ', 최저 적중은 ' + bot.strategy + '(평균 ' + Number(bot.avg).toFixed(1) + '개)' : '') +
+      ' · 총 ' + report.totalHits + '/' + report.totalNumbers + ' 적중(' + report.hitRate + '%)';
+  } else {
+    stratTxt = '총 ' + report.totalHits + '/' + report.totalNumbers + ' 적중(' + report.hitRate + '%)';
+  }
+  return actualTxt + ' ' + recTxt + ' ' + stratTxt;
+}
+function buildAdjustment(changes, pattern){
+  var list = (changes || []).filter(function(c){ return c && typeof c.strategy === 'string' && Math.abs(Number(c.delta) || 0) >= 0.01; });
+  list.sort(function(a, b){ return Math.abs(Number(b.delta) || 0) - Math.abs(Number(a.delta) || 0); });
+  var extra = 0;
+  if(list.length > 3){ extra = list.length - 3; list = list.slice(0, 3); }
+  var parts = list.map(function(c){
+    var dir = Number(c.delta) > 0 ? '상향' : '하향';
+    return c.strategy + ' 가중치 ' + Number(c.before).toFixed(2) + ' → ' + Number(c.after).toFixed(2) + ' ' + dir;
+  });
+  var changeTxt = parts.length ? parts.join(', ') + (extra ? ' 외 ' + extra + '개' : '') : '가중치 변동 없음';
+  var p = pattern || {};
+  var sumAvg = Number(p.sumAvg) || 138;
+  var lo = Math.max(100, Math.round(sumAvg) - 15), hi = Math.min(175, Math.round(sumAvg) + 15);
+  if(lo > hi){ lo = hi = Math.max(100, Math.min(175, Math.round(sumAvg))); }
+  var oddN = Math.round(Number(p.oddAvg) || 3); if(oddN < 2) oddN = 2; if(oddN > 4) oddN = 4;
+  var highAvg = Number(p.highAvg); if(!isFinite(highAvg)) highAvg = 2;
+  var patTxt = '다음 추천 합계 타깃 ' + lo + '~' + hi + ' 보정 · 홀짝 목표 ' + oddN + ' : ' + (6 - oddN) + ' · 고번호(32~45) 평균 ' + highAvg.toFixed(1) + '개';
+  return changeTxt + ' · ' + patTxt;
+}
+function makeJournalEntry(report, changes, pattern, round){
+  var ch = (changes || []).filter(function(c){ return c && typeof c.strategy === 'string'; }).map(function(c){
+    return {strategy: String(c.strategy), before: Number(c.before) || 1, after: Number(c.after) || 1, delta: Number(c.delta) || 0, avg: Number(c.avg) || 0, bestRank: Number(c.bestRank) || 0};
+  });
+  var pat = null;
+  if(pattern && typeof pattern === 'object'){
+    pat = {oddAvg: Number(pattern.oddAvg) || 3, highAvg: Number(pattern.highAvg) || 2, sumAvg: Number(pattern.sumAvg) || 138,
+      sumMin: pattern.sumMin == null ? null : Number(pattern.sumMin), sumMax: pattern.sumMax == null ? null : Number(pattern.sumMax), samples: Number(pattern.samples) || 0};
+  }
+  return {
+    round: Number(round), date: (report && typeof report.date === 'string') ? report.date : drawDateStr(Number(round)),
+    diagnosis: buildDiagnosis(report), adjustment: buildAdjustment(ch, pat || pattern),
+    totalHits: Number(report.totalHits) || 0, totalNumbers: Number(report.totalNumbers) || 0, hitRate: Number(report.hitRate) || 0,
+    bestRank: Number(report.bestRank) || 0, winGames: Number(report.winGames) || 0,
+    spent: ((report.games || []).length) * 1000,
+    changes: ch, pattern: pat, createdAt: Date.now()
+  };
+}
+function journalEntryFor(round){
+  var J = (lotto.learned && Array.isArray(lotto.learned.journal)) ? lotto.learned.journal : [];
+  for(var i = 0; i < J.length; i++){ if(Number(J[i].round) === Number(round)) return J[i]; }
+  return null;
+}
+function saveJournalEntry(report, changes, pattern, round){
+  if(!lotto.learned || typeof lotto.learned !== 'object') lotto.learned = defaultLearned();
+  var L = lotto.learned;
+  if(!Array.isArray(L.journal)) L.journal = [];
+  var entry = makeJournalEntry(report, changes, pattern, round);
+  L.journal = L.journal.filter(function(e){ return e && Number(e.round) !== Number(round); });
+  L.journal.push(entry);
+  L.journal.sort(function(a, b){ return Number(a.round) - Number(b.round); });
+  if(report){ report.journal = entry; report.diagnosis = entry.diagnosis; report.adjustment = entry.adjustment; }
+  return entry;
+}
+function ensureJournalEntries(){
+  if(!lotto.learned || typeof lotto.learned !== 'object') lotto.learned = defaultLearned();
+  var L = lotto.learned;
+  if(!Array.isArray(L.journal)) L.journal = [];
+  var have = {};
+  L.journal.forEach(function(e){ if(e && isFinite(e.round)) have[Number(e.round)] = 1; });
+  var changed = false;
+  (lotto.history || []).forEach(function(rep){
+    if(!rep || !isFinite(rep.round)) return;
+    var r = Number(rep.round);
+    if(have[r]) return;
+    if(rep.journal && typeof rep.journal.diagnosis === 'string' && typeof rep.journal.adjustment === 'string'){
+      L.journal.push(rep.journal); have[r] = 1; changed = true; return;
+    }
+    if(!rep.learned) return;
+    var changes = Array.isArray(rep.learned.changes) ? rep.learned.changes : [];
+    var pat = rep.learned.pattern || L.pattern;
+    var entry = makeJournalEntry(rep, changes, pat, r);
+    rep.journal = entry; rep.diagnosis = entry.diagnosis; rep.adjustment = entry.adjustment;
+    L.journal.push(entry); have[r] = 1; changed = true;
+  });
+  if(changed) L.journal.sort(function(a, b){ return Number(a.round) - Number(b.round); });
+  return changed;
 }
 function applyLearning(report, round){
   if(!lotto.learned || typeof lotto.learned !== 'object') lotto.learned = defaultLearned();
@@ -1885,6 +2133,11 @@ function applyLearning(report, round){
     L.count = L.rounds.length;
     L.lastRound = Number(round);
     L.updatedAt = Date.now();
+    saveJournalEntry(report, changes, L.pattern, round);
+  }
+  if(report && !report.journal){
+    var exJ = journalEntryFor(round);
+    if(exJ){ report.journal = exJ; report.diagnosis = exJ.diagnosis; report.adjustment = exJ.adjustment; }
   }
   var top = null, tw = -1;
   STRATEGIES.forEach(function(s){ var w = (typeof L.weights[s] === 'number') ? L.weights[s] : 1; if(w > tw){ tw = w; top = s; } });
@@ -1897,7 +2150,9 @@ function applyLearning(report, round){
   };
 }
 function resetLearned(){
+  var oldJournal = (lotto.learned && Array.isArray(lotto.learned.journal)) ? lotto.learned.journal.slice() : [];
   lotto.learned = defaultLearned();
+  lotto.learned.journal = oldJournal;
   state.learned = lotto.learned;
   saveLotto();
   renderLotto();
@@ -2147,6 +2402,7 @@ function loadLotto(){
     }
     if(saved.learned && typeof saved.learned === 'object') lotto.learned = sanitizeLearned(saved.learned);
   }
+  ensureJournalEntries();
   state.lotto = lotto;
   state.extraDraws = lotto.extraDraws;
   state.learned = lotto.learned;
@@ -2266,19 +2522,167 @@ function renderGames(){
   });
   rcGameList.innerHTML = html;
 }
+/* ---------- 추천 금액 vs 내 당첨금 · 누적 종합 분석 · 주간 진단 로그 ---------- */
+function gamePrizeInfo(report, rank){
+  rank = Number(rank) || 0;
+  if(!rank) return {known: true, amt: 0};
+  if(rank === 5) return {known: true, amt: 5000};
+  if(rank === 4) return {known: true, amt: 50000};
+  var p = report && report.prize;
+  var r = p ? (rank === 1 ? p.r1 : rank === 2 ? p.r2 : p.r3) : null;
+  var amt = r ? Number(r.amt) || 0 : 0;
+  if(amt > 0) return {known: true, amt: amt};
+  return {known: false, amt: 0};
+}
+function gamePrizeText(report, rank){
+  var info = gamePrizeInfo(report, rank);
+  if(!info.known) return '실당첨금 확인';
+  if(rank === 4 || rank === 5) return toLocaleNum(info.amt) + '원';
+  return fmtPrize(info.amt);
+}
+function reportSettlement(report){
+  var games = (report && report.games) || [];
+  var spent = games.length * 1000;
+  var prizeTotal = 0, unknown = false, winGames = 0, bestRank = 0;
+  games.forEach(function(g){
+    var rank = Number(g && g.rank) || 0;
+    if(!rank) return;
+    winGames++;
+    if(!bestRank || rank < bestRank) bestRank = rank;
+    var info = gamePrizeInfo(report, rank);
+    if(info.known) prizeTotal += info.amt; else unknown = true;
+  });
+  return {spent: spent, games: games.length, prizeTotal: prizeTotal, unknown: unknown, winGames: winGames, bestRank: bestRank, net: prizeTotal - spent};
+}
+function settlementView(s){
+  var spentTxt = toLocaleNum(s.spent) + '원';
+  var prizeTxt, netTxt, netCls;
+  if(s.unknown){
+    prizeTxt = s.prizeTotal > 0 ? toLocaleNum(s.prizeTotal) + '원+' : '실당첨금 확인';
+    netTxt = '실당첨금 확인';
+    netCls = 'unknown';
+  } else if(s.net > 0){
+    prizeTxt = toLocaleNum(s.prizeTotal) + '원'; netTxt = '+' + toLocaleNum(s.net) + '원'; netCls = 'profit';
+  } else if(s.net < 0){
+    prizeTxt = toLocaleNum(s.prizeTotal) + '원'; netTxt = '-' + toLocaleNum(-s.net) + '원'; netCls = 'loss';
+  } else {
+    prizeTxt = toLocaleNum(s.prizeTotal) + '원'; netTxt = '본전 0원'; netCls = 'even';
+  }
+  return {spentTxt: spentTxt, prizeTxt: prizeTxt, netTxt: netTxt, netCls: netCls};
+}
+function cumulativeOverview(){
+  var hs = lotto.history || [];
+  var totalSpent = 0, totalPrize = 0, unknown = false, totalHits = 0, totalNumbers = 0;
+  var stratMap = {}, order = [];
+  hs.forEach(function(h){
+    if(!h) return;
+    var s = reportSettlement(h);
+    totalSpent += s.spent; totalPrize += s.prizeTotal; if(s.unknown) unknown = true;
+    totalHits += Number(h.totalHits) || 0;
+    totalNumbers += Number(h.totalNumbers) || ((h.games || []).length * 6);
+    (h.strategies || []).forEach(function(st){
+      if(!st || typeof st.strategy !== 'string') return;
+      if(!stratMap[st.strategy]){ stratMap[st.strategy] = {strategy: st.strategy, games: 0, hits: 0, wins: 0, bestRank: 0}; order.push(st.strategy); }
+      var a = stratMap[st.strategy];
+      a.games += Number(st.games) || 0;
+      a.hits += Number(st.hits) || 0;
+      if(st.bestRank){ a.wins++; if(!a.bestRank || Number(st.bestRank) < a.bestRank) a.bestRank = Number(st.bestRank); }
+    });
+  });
+  var leaderboard = order.map(function(k){
+    var a = stratMap[k];
+    a.avg = a.games ? jsRound1(a.hits / a.games) : 0;
+    return a;
+  });
+  leaderboard.sort(function(a, b){ return (b.avg - a.avg) || (b.hits - a.hits) || (a.strategy < b.strategy ? -1 : 1); });
+  var hitRate = totalNumbers ? Math.round((totalHits / totalNumbers) * 1000) / 10 : 0;
+  return {rounds: hs.length, totalSpent: totalSpent, totalPrize: totalPrize, unknown: unknown, net: totalPrize - totalSpent, totalHits: totalHits, totalNumbers: totalNumbers, hitRate: hitRate, leaderboard: leaderboard};
+}
+function cumulHTML(ov){
+  if(!ov || !ov.rounds) return '';
+  var v = settlementView({spent: ov.totalSpent, prizeTotal: ov.totalPrize, unknown: ov.unknown, net: ov.net});
+  var h = '<div class="rc-cumul-box" data-rounds="' + ov.rounds + '">';
+  h += '<div class="rc-cumul-box-title">📈 누적 종합 분석</div>';
+  h += '<div class="rc-cumul-stats">' +
+    '<div class="rc-cumul-cell"><span>분석 회차</span><strong>총 ' + ov.rounds + '회</strong></div>' +
+    '<div class="rc-cumul-cell"><span>누적 추천</span><strong>총 ' + toLocaleNum(ov.totalSpent) + '원</strong></div>' +
+    '<div class="rc-cumul-cell"><span>누적 당첨</span><strong' + (ov.totalPrize > 0 ? ' class="win"' : '') + '>총 ' + v.prizeTxt + '</strong></div>' +
+  '</div>';
+  h += '<div class="rc-cumul-hit"><strong>적중 ' + ov.totalHits + ' / 총 ' + ov.totalNumbers + '</strong><em>· ' + ov.hitRate + '%</em><span class="rc-cumul-net ' + v.netCls + '">누적 손익 <b>' + v.netTxt + '</b></span></div>';
+  if(ov.leaderboard.length){
+    h += '<div class="rc-cumul-board-title">전략 누적 순위</div><div class="rc-cumul-board">';
+    ov.leaderboard.forEach(function(s, i){
+      h += '<div class="rc-cumul-row' + (i === 0 ? ' top' : '') + '" data-strat="' + esc(s.strategy) + '">' +
+        '<span class="rc-cumul-main"><b>' + (i + 1) + '위</b> ' + esc(s.strategy) + ' 전략 · 평균 ' + s.avg.toFixed(1) + '개</span>' +
+        '<span class="rc-cumul-meta">' + s.games + '게임' + (s.wins ? ' · ' + s.wins + '회 당첨' : '') + '</span></div>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function renderCumulative(ov){
+  if(!rcCumul) return;
+  ov = ov || cumulativeOverview();
+  var on = !!(ov && ov.rounds);
+  rcCumul.hidden = !on;
+  if(rcCumulBody) rcCumulBody.innerHTML = on ? cumulHTML(ov) : '';
+}
+var weeklyLimit = 4;
+function weeklyEntriesNewest(){
+  var J = (lotto.learned && Array.isArray(lotto.learned.journal)) ? lotto.learned.journal.slice() : [];
+  J.sort(function(a, b){ return Number(b.round) - Number(a.round); });
+  return J;
+}
+function renderWeekly(){
+  if(!rcWeekly || !rcWeeklyList) return;
+  var list = weeklyEntriesNewest();
+  rcWeekly.hidden = !list.length;
+  if(!list.length){ rcWeeklyList.innerHTML = ''; return; }
+  var show = weeklyOpen ? list : list.slice(0, weeklyLimit);
+  var h = show.map(function(e){
+    return '<article class="rc-week" data-round="' + e.round + '">' +
+      '<div class="rc-week-head"><span class="rc-week-round">제' + e.round + '회</span><span class="rc-week-date">' + esc(e.date || '') + '</span>' +
+        '<span class="rc-week-badge' + (e.bestRank ? ' win' : '') + '">' + (e.bestRank ? '최고 ' + e.bestRank + '등' : '낙첨') + '</span></div>' +
+      '<div class="rc-week-line diag"><span class="rc-week-tag diag">문제점</span><p class="rc-week-diagnosis">' + esc(e.diagnosis || '') + '</p></div>' +
+      '<div class="rc-week-line adj"><span class="rc-week-tag adj">다음 주 개선</span><p class="rc-week-adjustment">' + esc(e.adjustment || '') + '</p></div>' +
+    '</article>';
+  }).join('');
+  if(list.length > weeklyLimit){
+    h += '<button type="button" class="rc-week-more" id="rcWeekMore">' + (weeklyOpen ? '접기' : ('이전 주 더 보기 (+' + (list.length - weeklyLimit) + '주)')) + '</button>';
+  }
+  rcWeeklyList.innerHTML = h;
+}
 function renderHistory(){
   var hs = lotto.history || [];
   rcHistory.hidden = !hs.length;
-  if(!hs.length){ rcHistoryList.innerHTML = ''; return; }
+  if(!hs.length){
+    rcHistoryList.innerHTML = '';
+    if(rcHistTotal) rcHistTotal.hidden = true;
+    renderCumulative(cumulativeOverview());
+    renderWeekly();
+    return;
+  }
+  var ov = cumulativeOverview();
+  if(rcHistTotal){
+    var tv = settlementView({spent: ov.totalSpent, prizeTotal: ov.totalPrize, unknown: ov.unknown, net: ov.net});
+    rcHistTotal.hidden = false;
+    rcHistTotal.innerHTML = '<span class="rc-hist-total-txt">누적 추천 ' + toLocaleNum(ov.totalSpent) + '원 · 누적 당첨 ' + tv.prizeTxt + '</span>' +
+      '<span class="rc-hist-total-net ' + tv.netCls + '">손익 ' + tv.netTxt + '</span>';
+  }
   rcHistoryList.innerHTML = hs.map(function(h, i){
     var top = h.topStrategy ? (h.topStrategy + ' 1위') : '';
+    var s = reportSettlement(h), v = settlementView(s);
     return '<button type="button" class="rc-hist" data-hist="' + i + '">' +
       '<div class="rc-hist-top"><span class="rc-hist-round">제' + h.round + '회</span><span class="rc-hist-date">' + esc(h.date || '') + '</span>' +
         '<span class="rc-hist-rank' + (h.bestRank ? '' : ' none') + '">' + (h.bestRank ? '최고 ' + h.bestRank + '등' : '낙첨') + '</span></div>' +
       '<div class="rc-hist-balls">' + h.numbers.map(function(n){ return ballHTML(n, {xs: true}); }).join('') + '<span class="rc-plus">+</span>' + ballHTML(h.bonus, {xs: true, bonus: true}) + '</div>' +
       '<div class="rc-hist-meta">' + h.games.length + '게임 · ' + toLocaleNum(h.spent) + '원 · 적중 <b>' + h.totalHits + '/' + h.totalNumbers + '</b> (' + h.hitRate + '%)' + (top ? ' · ' + esc(top) : '') + '</div>' +
+      '<div class="rc-hist-settle"><span class="rc-hist-money">추천 ' + toLocaleNum(s.spent) + '원 · 당첨 ' + v.prizeTxt + '</span><span class="rc-hist-net ' + v.netCls + '">손익 ' + v.netTxt + '</span></div>' +
     '</button>';
   }).join('');
+  renderCumulative(ov);
+  renderWeekly();
 }
 function renderLotto(){
   var gs = lotto.games, spent = gs.length * 1000;
@@ -2509,7 +2913,7 @@ function closeSheet(){
 }
 // Group report games the same way as the 번호 추천 tab: by setId, and for older
 // saved reports without setId (before 5-game sets), chunk consecutive games in 5s.
-function reportSets(games){
+function reportSets(games, report){
   var out = [], pending = [];
   function flush(){
     for(var i = 0; i < pending.length; i += 5){
@@ -2532,13 +2936,19 @@ function reportSets(games){
   out.forEach(function(set, si){
     set.no = si + 1;
     set.spent = set.items.length * 1000;
-    set.hits = 0; set.bestRank = 0; set.winGames = 0;
+    set.hits = 0; set.bestRank = 0; set.winGames = 0; set.prizeTotal = 0; set.unknownPrize = false;
     set.items.forEach(function(it, gi){
       it.letter = gi < 26 ? String.fromCharCode(65 + gi) : String(gi + 1);
       var gg = it.g;
       set.hits += Number(gg.hits) || 0;
-      if(gg.rank){ set.winGames++; if(!set.bestRank || gg.rank < set.bestRank) set.bestRank = gg.rank; }
+      if(gg.rank){
+        set.winGames++;
+        if(!set.bestRank || gg.rank < set.bestRank) set.bestRank = gg.rank;
+        var pinfo = gamePrizeInfo(report, gg.rank);
+        if(pinfo.known) set.prizeTotal += pinfo.amt; else set.unknownPrize = true;
+      }
     });
+    set.net = set.prizeTotal - set.spent;
   });
   return out;
 }
@@ -2649,25 +3059,46 @@ function learnBlockHTML(learn){
   h += '</div>';
   return h;
 }
+function journalBlockHTML(entry){
+  if(!entry) return '';
+  return '<div class="rc-week rc-rep-week" data-round="' + entry.round + '">' +
+    '<div class="rc-week-head"><span class="rc-week-round">📈 제' + entry.round + '회 주간 진단</span><span class="rc-week-date">' + esc(entry.date || '') + '</span>' +
+      '<span class="rc-week-badge' + (entry.bestRank ? ' win' : '') + '">' + (entry.bestRank ? '최고 ' + entry.bestRank + '등' : '낙첨') + '</span></div>' +
+    '<div class="rc-week-line diag"><span class="rc-week-tag diag">문제점</span><p class="rc-week-diagnosis">' + esc(entry.diagnosis || '') + '</p></div>' +
+    '<div class="rc-week-line adj"><span class="rc-week-tag adj">다음 주 개선</span><p class="rc-week-adjustment">' + esc(entry.adjustment || '') + '</p></div>' +
+  '</div>';
+}
 function renderReportSheet(report, justFinished, opts){
   opts = opts || {};
   reportSheetRound = Number(report.round);
-  var sets = reportSets(report.games || []);
+  var sets = reportSets(report.games || [], report);
+  var settle = reportSettlement(report), sv = settlementView(settle);
   var html = '<div class="rc-rep-head"><div class="rc-rep-kicker">적중 분석</div><h2 class="rc-sheet-title" id="rcSheetTitle">제' + report.round + '회 적중 분석</h2><div class="rc-rep-date">' + esc(report.date) + ' 추첨</div></div>';
   html += '<div class="rc-rep-win"><span class="rc-rep-win-label">당첨번호</span><div class="rc-balls sm">' + report.numbers.map(function(n){ return ballHTML(n, {sm: true}); }).join('') + '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {sm: true, bonus: true}) + '</div></div>';
   html += '<div class="rc-rep-summary">' +
     '<div class="rc-sum-cell"><span>적중 번호 수</span><strong>' + report.totalHits + ' / ' + report.totalNumbers + '</strong><em>적중률 ' + report.hitRate + '%</em></div>' +
     '<div class="rc-sum-cell' + (report.bestRank ? ' gold' : '') + '"><span>최고 순위</span><strong>' + (report.bestRank ? report.bestRank + '등' : '낙첨') + '</strong><em>' + (report.winGames ? report.winGames + '게임 당첨' : '당첨 게임 없음') + '</em></div>' +
+    '<div class="rc-sum-cell rc-settle" id="rcSettle">' +
+      '<span class="rc-settle-cap">추천 금액 · 내 당첨금</span>' +
+      '<div class="rc-settle-pair">' +
+        '<div class="rc-settle-item"><em>추천 금액</em><strong class="rc-settle-spend">' + sv.spentTxt + '</strong><small class="rc-settle-spend-sub">' + sets.length + '세트 · ' + settle.games + '게임</small></div>' +
+        '<div class="rc-settle-item"><em>내 당첨금</em><strong class="rc-settle-prize' + (settle.prizeTotal > 0 ? ' win' : ' zero') + '">' + sv.prizeTxt + '</strong><small class="rc-settle-prize-sub">' + (settle.unknown ? '실당첨금 확인' : (settle.winGames ? settle.winGames + '게임 당첨' : '당첨 없음')) + '</small></div>' +
+      '</div>' +
+      '<div class="rc-settle-net ' + sv.netCls + '"><span>손익</span><strong>' + sv.netTxt + '</strong></div>' +
+    '</div>' +
   '</div>';
   html += prizeBlockHTML(report, opts);
   html += '<div class="rc-rep-sec-title">게임별 결과 · ' + sets.length + '세트 · ' + report.games.length + '게임 / ' + toLocaleNum(report.spent) + '원</div><div class="rc-rep-games">';
   sets.forEach(function(set){
     var sumTxt = '총 ' + set.hits + '개 적중' + (set.bestRank ? ' · 최고 ' + set.bestRank + '등' : '');
+    var stv = settlementView({spent: set.spent, prizeTotal: set.prizeTotal, unknown: set.unknownPrize, net: set.net});
+    var setMoney = toLocaleNum(set.spent) + '원 추천 · 당첨 ' + stv.prizeTxt;
     html += '<section class="rc-rep-set" data-set-no="' + set.no + '" aria-label="' + set.no + '세트">' +
       '<div class="rc-rep-set-head">' +
         '<span class="rc-rep-set-label"><span class="rc-rep-set-ico" aria-hidden="true">🎫</span> <strong class="rc-rep-set-no">' + set.no + '세트</strong> <span class="rc-rep-set-amount">· ' + toLocaleNum(set.spent) + '원</span></span>' +
         '<span class="rc-rep-set-sum' + (set.bestRank ? ' win' : '') + '">' + sumTxt + '</span>' +
-      '</div><div class="rc-rep-set-games">';
+      '</div>' +
+      '<div class="rc-rep-set-money-row"><span class="rc-rep-set-money">' + setMoney + '</span><span class="rc-rep-set-net ' + stv.netCls + '">손익 ' + stv.netTxt + '</span></div><div class="rc-rep-set-games">';
     set.items.forEach(function(it){
       var g = it.g, i = it.index, hitSet = {};
       (g.hitNums || []).forEach(function(n){ hitSet[n] = 1; });
@@ -2675,7 +3106,8 @@ function renderReportSheet(report, justFinished, opts){
       if(g.bonusMatched) balls += '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {xs: true, bonus: true, hit: true});
       var resTxt = g.hits + '개 적중' + (g.rank ? ' · ' + g.rankText : '');
       if(g.rank === 2) resTxt += ' (+보너스)';
-      html += '<div class="rc-rep-game" data-set="' + set.no + '" data-letter="' + it.letter + '" data-game="' + (i + 1) + '"><div class="rc-rep-game-head"><span class="rc-rep-game-no">게임 ' + it.letter + '</span><span class="rc-tag">' + esc(g.strategy) + '</span><span class="rc-result' + (g.rank ? ' win' : '') + '">' + resTxt + '</span></div><div class="rc-balls xs">' + balls + '</div></div>';
+      var prizeBadge = g.rank ? ('<div class="rc-rep-game-prize"><span class="rc-game-prize' + (gamePrizeInfo(report, g.rank).known ? '' : ' unknown') + '">' + g.rankText + ' · ' + gamePrizeText(report, g.rank) + '</span></div>') : '';
+      html += '<div class="rc-rep-game" data-set="' + set.no + '" data-letter="' + it.letter + '" data-game="' + (i + 1) + '"><div class="rc-rep-game-head"><span class="rc-rep-game-no">게임 ' + it.letter + '</span><span class="rc-tag">' + esc(g.strategy) + '</span><span class="rc-result' + (g.rank ? ' win' : '') + '">' + resTxt + '</span></div><div class="rc-balls xs">' + balls + '</div>' + prizeBadge + '</div>';
     });
     html += '</div></section>';
   });
@@ -2692,6 +3124,9 @@ function renderReportSheet(report, justFinished, opts){
   });
   html += '</div>';
   html += learnBlockHTML(report.learned);
+  var jEntry = report.journal || journalEntryFor(report.round);
+  if(jEntry) html += '<div class="rc-rep-journal" id="rcRepJournal" data-round="' + report.round + '">' + journalBlockHTML(jEntry) + '</div>';
+  html += '<div class="rc-rep-cumul">' + cumulHTML(cumulativeOverview()) + '</div>';
   html += '<div class="rc-takeaway"><div class="rc-takeaway-title">다음 회차 자동 반영</div><ul>' + report.takeaway.lines.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
   html += '<div class="rc-rep-foot">' + (justFinished ? ('제' + lotto.round + '회가 새로 시작됐어요 · 지난 회차 분석에 저장됨') : '저장된 지난 회차 분석 기록이에요') + '</div>';
   html += '<button type="button" class="primary rc-sheet-close" id="rcSheetClose">확인</button>';
@@ -2808,6 +3243,17 @@ rcHistoryList.addEventListener('click', function(e){
   var idx = Number(b.getAttribute('data-hist'));
   openSavedReport(idx);
 });
+if(rcWeeklyList) rcWeeklyList.addEventListener('click', function(e){
+  var more = e.target.closest ? e.target.closest('#rcWeekMore') : null;
+  if(more){ weeklyOpen = !weeklyOpen; renderWeekly(); return; }
+  var wk = e.target.closest ? e.target.closest('.rc-week') : null;
+  if(!wk) return;
+  var r = Number(wk.getAttribute('data-round'));
+  var hs = lotto.history || [];
+  for(var i = 0; i < hs.length; i++){
+    if(Number(hs[i].round) === r){ openSavedReport(i); return; }
+  }
+});
 rcSheetBody.addEventListener('input', function(e){
   var t = e.target;
   if(t && t.classList && t.classList.contains('rc-win-in')){
@@ -2838,7 +3284,8 @@ document.addEventListener('keydown', function(e){
 window.__lottoRec = {
   generateSet: generateSet, analyzeRound: analyzeRound, upcomingDraw: upcomingDraw, fetchWinning: fetchWinning,
   fetchWinningStores: fetchWinningStores, drawDateStr: drawDateStr, fmtPrize: fmtPrize,
-  effectiveStats: function(){ return EFF; }, learned: function(){ return lotto.learned; }, allocateStrategySlots: allocateStrategySlots
+  effectiveStats: function(){ return EFF; }, learned: function(){ return lotto.learned; }, allocateStrategySlots: allocateStrategySlots,
+  reportSettlement: reportSettlement, cumulativeOverview: cumulativeOverview, gamePrizeInfo: gamePrizeInfo
 };
 
 /* ================= init ================= */
