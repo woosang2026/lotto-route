@@ -375,6 +375,50 @@ svg{display:block}
 .rc-takeaway li::before{content:'';position:absolute;left:1px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--emerald)}
 .rc-rep-foot{margin:14px 2px 0;text-align:center;font-size:11px;color:var(--muted)}
 .rc-sheet-close{width:100%;margin-top:10px}
+.rc-learn-pill{display:flex;align-items:center;gap:7px;margin:9px 2px 0;padding:7px 9px 7px 11px;border-radius:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.24)}
+.rc-learn-pill[hidden]{display:none}
+.rc-learn-pill-txt{flex:1;min-width:0;font-size:10.5px;font-weight:700;line-height:1.38;color:#9fe9cd;letter-spacing:-.01em;word-break:keep-all}
+.rc-learn-reset{flex:none;height:24px;padding:0 9px;border-radius:999px;background:rgba(10,18,16,.4);border:1px solid var(--line);font-size:9.5px;font-weight:700;color:var(--dim);letter-spacing:-.01em;white-space:nowrap}
+.rc-learn-reset:active{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.34);color:#fca5a5}
+.rc-prize-box{margin-top:12px;padding:12px 13px;border-radius:var(--r-md);background:linear-gradient(180deg,rgba(251,191,36,.07),rgba(18,30,26,.55));border:1px solid rgba(251,191,36,.26)}
+.rc-prize-title{font-size:11.5px;font-weight:800;color:#f6d58a;letter-spacing:.01em}
+.rc-prize-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.rc-prize-cell{padding:9px 10px;border-radius:var(--r-sm);background:rgba(10,18,16,.5);border:1px solid rgba(255,255,255,.08)}
+.rc-prize-cell span{display:block;font-size:9.5px;font-weight:700;color:var(--dim)}
+.rc-prize-cell strong{display:block;margin-top:2px;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rc-prize-cell.main strong{color:var(--gold)}
+.rc-prize-cell em{display:block;margin-top:1px;font-style:normal;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rc-prize-rows{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.rc-prize-row{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.rc-prize-row b{color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
+.rc-rnk{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 5px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:9.5px;font-weight:800;color:var(--dim)}
+.rc-prize-none{margin-top:8px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+.rc-store-head{margin-top:11px;font-size:10.5px;font-weight:800;color:#cfe8de;letter-spacing:.01em}
+.rc-store-head b{color:var(--gold)}
+.rc-store-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rc-store-item{padding:7px 9px;border-radius:var(--r-sm);background:rgba(10,18,16,.42);border:1px solid rgba(255,255,255,.06)}
+.rc-store-top{display:flex;align-items:center;gap:6px}
+.rc-store-name{font-size:11.5px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.rc-mode{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:-.01em}
+.rc-mode.auto{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#8fe7c7}
+.rc-mode.manual{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:#f6d58a}
+.rc-mode.semi{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3);color:#b9d7fb}
+.rc-store-addr{margin-top:2px;font-size:10px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.rc-learnbox{margin-top:14px;padding:12px 13px;border-radius:var(--r-md);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.26)}
+.rc-learnbox-title{font-size:11.5px;font-weight:800;color:#9fe9cd;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.rc-learnbox-sub{margin-top:3px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rc-learn-list{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.rc-learn-row{display:flex;align-items:center;gap:6px;font-size:10.5px;font-variant-numeric:tabular-nums}
+.rc-learn-row .rc-tag{min-width:54px}
+.rc-learn-arrow{color:var(--muted)}
+.rc-learn-arrow b{color:var(--text)}
+.rc-learn-row.up .rc-learn-arrow b{color:#8fe7c7}
+.rc-learn-row.down .rc-learn-arrow b{color:#fca5a5}
+.rc-learn-delta{font-weight:800;color:var(--muted)}
+.rc-learn-row.up .rc-learn-delta{color:#8fe7c7}
+.rc-learn-row.down .rc-learn-delta{color:#fca5a5}
+.rc-learn-rank{margin-left:auto;font-size:9.5px;color:var(--dim)}
+.rc-learn-pattern{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1);font-size:10px;color:var(--muted);line-height:1.45;word-break:keep-all}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -540,6 +584,10 @@ svg{display:block}
     <div class="rc-cta-wrap">
       <button type="button" class="primary rc-cta" id="rcGenerate">🎰 5,000원 추천 받기</button>
       <p class="rc-cta-note" id="rcCtaNote">5게임(5,000원)을 이번 회차에 담아요</p>
+      <div class="rc-learn-pill" id="rcLearnPill" hidden>
+        <span class="rc-learn-pill-txt" id="rcLearnPillTxt"></span>
+        <button type="button" class="rc-learn-reset" id="rcLearnReset" aria-label="학습 가중치 초기화">초기화</button>
+      </div>
     </div>
 
     <div class="rc-opt">
@@ -1598,12 +1646,13 @@ document.addEventListener('click', function(e){
 /* ================= 🎰 번호 추천 · 5천원 추가 · 당첨 적중 분석 ================= */
 var STATS = window.LOTTO_STATS || null;
 var STRATEGIES = ['균형분산', '고빈도', '미출현', '고번호', '혼합'];
+var STRATEGY_KEYS = {'균형분산': 'balanced', '고빈도': 'hot', '미출현': 'overdue', '고번호': 'high', '혼합': 'mix'};
 var DRAW_BASE_ROUND = 1254;
 var DRAW_BASE_MS = Date.UTC(2026, 11, 12, 11, 35, 0); // 제1254회 추첨 2026-12-12 20:35 KST
 var WEEK_MS = 7 * 864e5;
 var RANK_TEXT = {0: '미당첨', 1: '1등', 2: '2등', 3: '3등', 4: '4등', 5: '5등'};
-var ST = null;
-var lotto = {round: 1255, games: [], history: [], pinned: [], excluded: [], optOpen: false};
+var ST = null, EFF = null;
+var lotto = {round: 1255, games: [], history: [], pinned: [], excluded: [], optOpen: false, extraDraws: [], learned: null};
 var recRngSeed = (Date.now() ^ 0x9e3779b9) >>> 0;
 
 var routeTab = $('routeTab'), recommendTab = $('recommendTab'), tabbar = $('tabbar');
@@ -1614,11 +1663,12 @@ var rcPinGrid = $('rcPinGrid'), rcExcGrid = $('rcExcGrid'), rcPinnedCount = $('r
 var rcGames = $('rcGames'), rcGameList = $('rcGameList'), rcGamesCount = $('rcGamesCount');
 var rcCheck = $('rcCheck'), rcHistory = $('rcHistory'), rcHistoryList = $('rcHistoryList');
 var rcSheet = $('rcSheet'), rcSheetBody = $('rcSheetBody');
+var rcLearnPill = $('rcLearnPill'), rcLearnPillTxt = $('rcLearnPillTxt'), rcLearnReset = $('rcLearnReset');
 
 function pad2(x){ return (x < 10 ? '0' : '') + x; }
 function updatePill(){
   if(state.tab === 'recommend' && STATS){
-    dataPill.innerHTML = '<i class="live-dot"></i> 역대 <b>' + toLocaleNum(STATS.drawCount) + '</b>회 실데이터';
+    dataPill.innerHTML = '<i class="live-dot"></i> 역대 <b>' + toLocaleNum(EFF ? EFF.drawCount : STATS.drawCount) + '</b>회 실데이터';
   } else if(state.stores.length){
     dataPill.innerHTML = '<i class="live-dot"></i> 실제 판매점 <b>' + toLocaleNum(state.stores.length) + '</b>';
   } else {
@@ -1649,21 +1699,66 @@ function upcomingDraw(nowMs){
   };
 }
 
-/* ---------- real historical stats ---------- */
-function initStats(){
-  ST = null;
+/* ---------- real historical stats + live merged draws ---------- */
+function baseLatestRound(){
+  if(!STATS) return 0;
+  if(STATS.latest && STATS.latest.draw) return Number(STATS.latest.draw);
+  if(STATS.toDraw) return Number(STATS.toDraw);
+  return Number(STATS.drawCount || 0);
+}
+function buildEffectiveStats(){
+  if(!STATS || !STATS.freq || !STATS.recentFreq || !STATS.overdue) return null;
+  var base = baseLatestRound();
+  var eff = {
+    baseLatestRound: base,
+    fromDraw: STATS.fromDraw || 1,
+    latestRound: base,
+    drawCount: Number(STATS.drawCount || base),
+    freq: STATS.freq.slice(),
+    recentFreq: STATS.recentFreq.slice(),
+    lastSeen: STATS.lastSeen ? STATS.lastSeen.slice() : [],
+    overdue: STATS.overdue.slice(),
+    latest: STATS.latest ? {draw: STATS.latest.draw, date: STATS.latest.date, numbers: (STATS.latest.numbers || []).slice(), bonus: STATS.latest.bonus} : null,
+    extra: []
+  };
+  var extras = (lotto && Array.isArray(lotto.extraDraws) ? lotto.extraDraws : []).filter(function(d){
+    return d && isFinite(d.round) && Number(d.round) > base && Array.isArray(d.numbers) && d.numbers.length === 6;
+  }).sort(function(a, b){ return Number(a.round) - Number(b.round); });
+  extras.forEach(function(d){
+    d.numbers.forEach(function(n){
+      if(n >= 1 && n <= 45){
+        eff.freq[n - 1] = (eff.freq[n - 1] || 0) + 1;
+        eff.recentFreq[n - 1] = (eff.recentFreq[n - 1] || 0) + 1;
+        eff.lastSeen[n - 1] = Number(d.round);
+      }
+    });
+    eff.latestRound = Math.max(eff.latestRound, Number(d.round));
+    eff.latest = {draw: Number(d.round), date: d.date || drawDateStr(Number(d.round)), numbers: d.numbers.slice().sort(function(a, b){ return a - b; }), bonus: d.bonus};
+    eff.extra.push(d);
+  });
+  for(var n = 1; n <= 45; n++){
+    eff.overdue[n - 1] = Math.max(0, eff.latestRound - (eff.lastSeen[n - 1] || 0));
+  }
+  eff.drawCount = (eff.fromDraw === 1) ? eff.latestRound : (Number(STATS.drawCount || base) + eff.extra.length);
+  return eff;
+}
+function recomputeStats(){
+  ST = null; EFF = null;
   if(!STATS || !STATS.freq || !STATS.recentFreq || !STATS.overdue) return;
+  var E = buildEffectiveStats();
+  if(!E) return;
+  EFF = E;
   var hotOrder = [], coldOrder = [];
   for(var n = 1; n <= 45; n++){ hotOrder.push(n); coldOrder.push(n); }
   hotOrder.sort(function(a, b){
-    return ((STATS.recentFreq[b - 1] || 0) - (STATS.recentFreq[a - 1] || 0)) ||
-      ((STATS.freq[b - 1] || 0) - (STATS.freq[a - 1] || 0)) || (a - b);
+    return ((E.recentFreq[b - 1] || 0) - (E.recentFreq[a - 1] || 0)) ||
+      ((E.freq[b - 1] || 0) - (E.freq[a - 1] || 0)) || (a - b);
   });
   coldOrder.sort(function(a, b){
-    return ((STATS.overdue[b - 1] || 0) - (STATS.overdue[a - 1] || 0)) ||
-      ((STATS.freq[a - 1] || 0) - (STATS.freq[b - 1] || 0)) || (a - b);
+    return ((E.overdue[b - 1] || 0) - (E.overdue[a - 1] || 0)) ||
+      ((E.freq[a - 1] || 0) - (E.freq[b - 1] || 0)) || (a - b);
   });
-  ST = {hotRank: {}, coldRank: {}, hotTop15: {}, hotTop20: {}, coldTop15: {}, coldTop20: {}};
+  ST = {hotRank: {}, coldRank: {}, hotTop15: {}, hotTop20: {}, coldTop15: {}, coldTop20: {}, hotOrder: hotOrder, coldOrder: coldOrder};
   hotOrder.forEach(function(n, i){ ST.hotRank[n] = i; });
   coldOrder.forEach(function(n, i){ ST.coldRank[n] = i; });
   hotOrder.slice(0, 15).forEach(function(n){ ST.hotTop15[n] = 1; });
@@ -1671,9 +1766,125 @@ function initStats(){
   coldOrder.slice(0, 15).forEach(function(n){ ST.coldTop15[n] = 1; });
   coldOrder.slice(0, 20).forEach(function(n){ ST.coldTop20[n] = 1; });
 
-  // reflect late-arriving real stats in the footer
+  // reflect live-merged stats in the footer
   var foot = $('foot');
-  if(foot && STATS.toDraw) foot.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + STATS.fromDraw + '~' + STATS.toDraw + '회';
+  if(foot) foot.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + E.fromDraw + '~' + E.latestRound + '회';
+  updatePill();
+}
+function initStats(){
+  recomputeStats();
+}
+
+/* ---------- automatic learning state ---------- */
+function defaultLearned(){
+  var w = {};
+  STRATEGIES.forEach(function(s){ w[s] = 1; });
+  return {
+    count: 0, rounds: [], weights: w, scores: {}, totals: {},
+    pattern: {oddAvg: 3, highAvg: 2, sumAvg: 138, sumMin: null, sumMax: null, samples: 0},
+    top: null, topWeight: 1, lastRound: null, updatedAt: 0
+  };
+}
+function clampWeight(w){ return Math.max(0.5, Math.min(2.0, Math.round(w * 100) / 100)); }
+function clampRange(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function sanitizeLearned(raw){
+  var L = defaultLearned();
+  if(!raw || typeof raw !== 'object') return L;
+  if(Array.isArray(raw.rounds)) L.rounds = raw.rounds.filter(function(r){ return isFinite(r); }).map(Number);
+  L.count = L.rounds.length;
+  STRATEGIES.forEach(function(s){
+    var w = raw.weights && raw.weights[s];
+    L.weights[s] = (typeof w === 'number' && isFinite(w)) ? clampWeight(w) : 1;
+    if(raw.scores && typeof raw.scores[s] === 'number' && isFinite(raw.scores[s])) L.scores[s] = raw.scores[s];
+    if(raw.totals && raw.totals[s] && typeof raw.totals[s] === 'object'){
+      var t = raw.totals[s];
+      L.totals[s] = {games: Number(t.games) || 0, hits: Number(t.hits) || 0, wins: Number(t.wins) || 0, rounds: Number(t.rounds) || 0};
+    }
+  });
+  if(raw.pattern && typeof raw.pattern === 'object'){
+    var p = raw.pattern;
+    L.pattern = {
+      oddAvg: isFinite(p.oddAvg) ? clampRange(Number(p.oddAvg), 2, 4) : 3,
+      highAvg: isFinite(p.highAvg) ? clampRange(Number(p.highAvg), 0.5, 4.5) : 2,
+      sumAvg: (typeof p.sumAvg === 'number' && isFinite(p.sumAvg)) ? clampRange(Number(p.sumAvg), 45, 210) : 138,
+      sumMin: (typeof p.sumMin === 'number' && isFinite(p.sumMin)) ? Number(p.sumMin) : null,
+      sumMax: (typeof p.sumMax === 'number' && isFinite(p.sumMax)) ? Number(p.sumMax) : null,
+      samples: Number(p.samples) || L.count
+    };
+  }
+  L.lastRound = L.rounds.length ? L.rounds[L.rounds.length - 1] : null;
+  L.updatedAt = Number(raw.updatedAt) || 0;
+  var top = null, tw = -1;
+  STRATEGIES.forEach(function(s){ var w = L.weights[s]; if(w > tw){ tw = w; top = s; } });
+  L.top = L.count >= 1 ? top : null; L.topWeight = L.count >= 1 ? tw : 1;
+  return L;
+}
+function learnedActive(){ return !!(lotto && lotto.learned && lotto.learned.count >= 1); }
+function recordExtraDraw(round, numbers, bonus, dateStr){
+  if(!STATS || !(Number(round) > baseLatestRound())) return null;
+  if(!Array.isArray(lotto.extraDraws)) lotto.extraDraws = [];
+  for(var i = 0; i < lotto.extraDraws.length; i++){ if(Number(lotto.extraDraws[i].round) === Number(round)) return lotto.extraDraws[i]; }
+  var rec = {round: Number(round), numbers: numbers.slice().sort(function(a, b){ return a - b; }), bonus: bonus, date: dateStr || drawDateStr(Number(round))};
+  lotto.extraDraws.push(rec);
+  lotto.extraDraws.sort(function(a, b){ return Number(a.round) - Number(b.round); });
+  state.extraDraws = lotto.extraDraws;
+  return rec;
+}
+function applyLearning(report, round){
+  if(!lotto.learned || typeof lotto.learned !== 'object') lotto.learned = defaultLearned();
+  var L = lotto.learned;
+  if(!L.weights) L.weights = defaultLearned().weights;
+  if(!L.pattern) L.pattern = defaultLearned().pattern;
+  if(!L.totals) L.totals = {};
+  if(!L.scores) L.scores = {};
+  if(!Array.isArray(L.rounds)) L.rounds = [];
+  var already = L.rounds.indexOf(Number(round)) >= 0;
+  var changes = [];
+  if(!already){
+    var baseAvg = 0.8; // 6 of 45 picked at random expect 0.8 hits per game
+    var rankBoostMap = {1: 1, 2: 0.8, 3: 0.6, 4: 0.35, 5: 0.2};
+    report.strategies.forEach(function(st){
+      var before = (typeof L.weights[st.strategy] === 'number') ? L.weights[st.strategy] : 1;
+      var perf = Math.min(2.5, st.avg / baseAvg);
+      var rankBoost = st.bestRank ? (rankBoostMap[st.bestRank] || 0) : 0;
+      var delta = 0.35 * (perf - 1) + 0.30 * rankBoost;
+      var after = clampWeight(before + delta);
+      L.weights[st.strategy] = after;
+      var t = L.totals[st.strategy] || {games: 0, hits: 0, wins: 0, rounds: 0};
+      t.games += st.games; t.hits += st.hits; if(st.bestRank) t.wins++; t.rounds++;
+      L.totals[st.strategy] = t;
+      L.scores[st.strategy] = Math.round((t.hits / Math.max(1, t.games * 6)) * 1000) / 1000;
+      changes.push({strategy: st.strategy, before: Math.round(before * 100) / 100, after: after, delta: Math.round((after - before) * 100) / 100, avg: st.avg, bestRank: st.bestRank});
+    });
+    var p = L.pattern;
+    var wNew = p.samples > 0 ? 0.35 : 1;
+    var winSum = report.numbers.reduce(function(a, b){ return a + b; }, 0);
+    p.oddAvg = clampRange((p.oddAvg == null ? 3 : p.oddAvg) * (1 - wNew) + report.takeaway.odd * wNew, 2, 4);
+    p.highAvg = clampRange((p.highAvg == null ? 2 : p.highAvg) * (1 - wNew) + report.takeaway.high * wNew, 0.5, 4.5);
+    p.sumAvg = clampRange((p.sumAvg == null ? 138 : p.sumAvg) * (1 - wNew) + winSum * wNew, 45, 210);
+    p.sumMin = (p.sumMin == null) ? winSum : Math.min(p.sumMin, winSum);
+    p.sumMax = (p.sumMax == null) ? winSum : Math.max(p.sumMax, winSum);
+    p.samples = (p.samples || 0) + 1;
+    L.rounds.push(Number(round));
+    L.count = L.rounds.length;
+    L.lastRound = Number(round);
+    L.updatedAt = Date.now();
+  }
+  var top = null, tw = -1;
+  STRATEGIES.forEach(function(s){ var w = (typeof L.weights[s] === 'number') ? L.weights[s] : 1; if(w > tw){ tw = w; top = s; } });
+  L.top = top; L.topWeight = tw;
+  state.learned = L;
+  return {
+    applied: !already, already: !!already, count: L.count, rounds: L.rounds.slice(), top: top, topWeight: tw,
+    changes: changes,
+    pattern: {oddAvg: L.pattern.oddAvg, highAvg: L.pattern.highAvg, sumAvg: L.pattern.sumAvg, sumMin: L.pattern.sumMin, sumMax: L.pattern.sumMax, samples: L.pattern.samples}
+  };
+}
+function resetLearned(){
+  lotto.learned = defaultLearned();
+  state.learned = lotto.learned;
+  saveLotto();
+  renderLotto();
 }
 
 /* ---------- number generator ---------- */
@@ -1686,25 +1897,43 @@ function makeRng(seed){
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+function patternFactor(n){
+  if(!learnedActive()) return 1;
+  var p = lotto.learned.pattern;
+  if(!p || !p.samples) return 1;
+  var f = 1;
+  var hiShift = clampRange((p.highAvg - 2.0) * 0.12, -0.25, 0.3);
+  if(n >= 32) f *= (1 + hiShift); else if(n <= 15) f *= (1 - hiShift * 0.5);
+  var oddShift = clampRange((p.oddAvg - 3.0) * 0.10, -0.25, 0.25);
+  if(n % 2 === 1) f *= (1 + oddShift); else f *= (1 - oddShift);
+  return clampRange(f, 0.5, 1.6);
+}
+function sumFitProbability(nums){
+  if(!learnedActive()) return 1;
+  var p = lotto.learned.pattern;
+  if(!p || !p.samples) return 1;
+  var s = 0; for(var i = 0; i < nums.length; i++) s += nums[i];
+  return Math.max(0.35, 1 - Math.abs(s - p.sumAvg) / 100);
+}
 function weightFor(strat, n){
-  var high = n >= 32;
-  if(strat === '균형분산') return high ? 2.6 : 1.5;
-  if(strat === '고빈도'){
+  var high = n >= 32, w;
+  if(strat === '균형분산') w = high ? 2.6 : 1.5;
+  else if(strat === '고빈도'){
     var hr = ST.hotRank[n];
-    return hr < 8 ? 6 : hr < 15 ? 3.2 : hr < 25 ? 1.6 : 1;
-  }
-  if(strat === '미출현'){
+    w = hr < 8 ? 6 : hr < 15 ? 3.2 : hr < 25 ? 1.6 : 1;
+  } else if(strat === '미출현'){
     var cr = ST.coldRank[n];
-    var od = STATS.overdue[n - 1] || 0;
+    var od = (EFF ? EFF.overdue[n - 1] : 0) || 0;
     var base = cr < 8 ? 6 : cr < 15 ? 3.2 : cr < 25 ? 1.6 : 1;
-    return base * (1 + Math.min(od, 30) / 40);
+    w = base * (1 + Math.min(od, 30) / 40);
+  } else if(strat === '고번호') w = high ? 7 : 1;
+  else {
+    w = 1;
+    if(ST.hotTop20[n]) w += 1.8;
+    if(ST.coldTop20[n]) w += 1.8;
+    if(high) w += 1.2;
   }
-  if(strat === '고번호') return high ? 7 : 1;
-  var w = 1;
-  if(ST.hotTop20[n]) w += 1.8;
-  if(ST.coldTop20[n]) w += 1.8;
-  if(high) w += 1.2;
-  return w;
+  return w * patternFactor(n);
 }
 function weightedSample(pool, strat, k, rng){
   var arr = pool.slice(), w = arr.map(function(n){ return weightFor(strat, n); }), out = [];
@@ -1763,9 +1992,41 @@ function pickGameNumbers(strat, pinned, excluded, usedMap, rng, relax, flex){
   if(need < 0 || pool.length < need) return null;
   for(var t = 0; t < 700; t++){
     var nums = p.concat(weightedSample(pool, strat, need, rng));
-    if(gameConstraints(nums, relax) && strategyOK(nums, strat, flex)) return nums.sort(function(a, b){ return a - b; });
+    if(gameConstraints(nums, relax) && strategyOK(nums, strat, flex)){
+      if(rng() <= sumFitProbability(nums)) return nums.sort(function(a, b){ return a - b; });
+    }
   }
   return null;
+}
+function strategyWeights(){
+  var w = {}, L = lotto.learned;
+  STRATEGIES.forEach(function(s){ w[s] = (L && L.weights && typeof L.weights[s] === 'number') ? L.weights[s] : 1; });
+  return w;
+}
+function allocateStrategySlots(){
+  // D'Hondt-style apportionment of the 5 games by learned weights (max 2 slots per strategy):
+  // the heaviest strategies claim extra slots, while a uniform start (no learning yet) gives one each.
+  var weights = strategyWeights();
+  var seats = {}, alloc = 0;
+  STRATEGIES.forEach(function(s){ seats[s] = 0; });
+  for(var n = 0; n < 5; n++){
+    var best = null, bestQ = -1;
+    for(var i = 0; i < STRATEGIES.length; i++){
+      var s = STRATEGIES[i];
+      if(seats[s] >= 2) continue;
+      var q = weights[s] / (seats[s] + 1);
+      if(q > bestQ + 1e-12 || (Math.abs(q - bestQ) <= 1e-12 && best && weights[s] > weights[best] + 1e-12)){
+        best = s; bestQ = q;
+      }
+    }
+    if(!best) break;
+    seats[best]++; alloc++;
+  }
+  var out = [];
+  STRATEGIES.slice().sort(function(a, b){
+    return (weights[b] - weights[a]) || (STRATEGIES.indexOf(a) - STRATEGIES.indexOf(b));
+  }).forEach(function(s){ for(var k = 0; k < seats[s]; k++) out.push(s); });
+  return out;
 }
 function generateSet(){
   if(!ST) return null;
@@ -1780,13 +2041,9 @@ function generateSet(){
     for(var a = 0; a < tries; a++){
       recRngSeed = (recRngSeed + 0x9e3779b9) >>> 0;
       var rng = makeRng(recRngSeed);
-      var order = STRATEGIES.slice();
-      for(var i = order.length - 1; i > 0; i--){
-        var j = Math.floor(rng() * (i + 1));
-        var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-      }
+      var order = allocateStrategySlots();
       var used = {}, games = [], ok = true;
-      for(i = 0; i < order.length; i++){
+      for(var i = 0; i < order.length; i++){
         var g = pickGameNumbers(order[i], pinned, excluded, used, rng, relaxFlags, flexStrategy);
         if(!g){ ok = false; break; }
         for(var k = 0; k < g.length; k++){ if(pinned.indexOf(g[k]) < 0) used[g[k]] = 1; }
@@ -1804,7 +2061,12 @@ function generateSet(){
 
 /* ---------- persistence ---------- */
 function saveLotto(){
-  writeJSON(STORAGE.lotto, {round: lotto.round, games: lotto.games, history: lotto.history, pinned: lotto.pinned, excluded: lotto.excluded});
+  writeJSON(STORAGE.lotto, {
+    round: lotto.round, games: lotto.games, history: lotto.history, pinned: lotto.pinned, excluded: lotto.excluded,
+    extraDraws: lotto.extraDraws || [], learned: lotto.learned || defaultLearned()
+  });
+  state.extraDraws = lotto.extraDraws || [];
+  state.learned = lotto.learned;
 }
 function coerceSetId(v){
   if(typeof v === 'number' && isFinite(v)) return String(Math.floor(v));
@@ -1834,7 +2096,7 @@ function groupSavedGames(list){
 }
 function loadLotto(){
   var up = upcomingDraw();
-  lotto = {round: up.round, games: [], history: [], pinned: [], excluded: [], optOpen: false};
+  lotto = {round: up.round, games: [], history: [], pinned: [], excluded: [], optOpen: false, extraDraws: [], learned: defaultLearned()};
   var saved = readJSON(STORAGE.lotto, null);
   if(saved && typeof saved === 'object'){
     var savedGames = Array.isArray(saved.games) ? groupSavedGames(saved.games.filter(function(g){
@@ -1854,8 +2116,24 @@ function loadLotto(){
     if(Array.isArray(saved.excluded)){
       lotto.excluded = Array.from(new Set(saved.excluded.filter(function(n){ return Number.isInteger(n) && n >= 1 && n <= 45 && lotto.pinned.indexOf(n) < 0; }))).slice(0, 8).sort(function(a, b){ return a - b; });
     }
+    if(Array.isArray(saved.extraDraws)){
+      var seenRounds = {};
+      lotto.extraDraws = saved.extraDraws.filter(function(d){
+        if(!d || !isFinite(d.round) || !(Number(d.round) > 0)) return false;
+        if(seenRounds[Number(d.round)]) return false;
+        if(!Array.isArray(d.numbers) || d.numbers.length !== 6) return false;
+        if(!d.numbers.every(function(n){ return Number.isInteger(n) && n >= 1 && n <= 45; })) return false;
+        seenRounds[Number(d.round)] = 1;
+        return true;
+      }).map(function(d){
+        return {round: Number(d.round), numbers: d.numbers.slice().sort(function(a, b){ return a - b; }), bonus: (Number.isInteger(d.bonus) ? d.bonus : null), date: typeof d.date === 'string' ? d.date : drawDateStr(Number(d.round))};
+      }).sort(function(a, b){ return a.round - b.round; }).slice(0, 200);
+    }
+    if(saved.learned && typeof saved.learned === 'object') lotto.learned = sanitizeLearned(saved.learned);
   }
   state.lotto = lotto;
+  state.extraDraws = lotto.extraDraws;
+  state.learned = lotto.learned;
 }
 
 /* ---------- rendering ---------- */
@@ -2000,11 +2278,24 @@ function renderLotto(){
     rcCtaNote.textContent = '같은 회차(제' + lotto.round + '회)에 5게임(5,000원)을 더 담아요';
   } else {
     rcGenerate.textContent = '🎰 5,000원 추천 받기';
-    rcCtaNote.textContent = '5게임(5,000원)을 제' + lotto.round + '회에 담아요 · 역대 1~' + (STATS ? STATS.drawCount : 0) + '회 실데이터';
+    rcCtaNote.textContent = '5게임(5,000원)을 제' + lotto.round + '회에 담아요 · 역대 1~' + (EFF ? EFF.drawCount : (STATS ? STATS.drawCount : 0)) + '회 실데이터';
   }
+  renderLearnPill();
   renderOptions();
   renderGames();
   renderHistory();
+}
+function renderLearnPill(){
+  if(!rcLearnPill) return;
+  var L = lotto.learned;
+  var on = !!(L && L.count >= 1);
+  rcLearnPill.hidden = !on;
+  if(on){
+    var top = L.top || STRATEGIES[0];
+    rcLearnPillTxt.textContent = '🧠 학습 반영 · ' + L.count + '회 분석 완료 (우세: ' + top + ' 전략)';
+  } else {
+    rcLearnPillTxt.textContent = '';
+  }
 }
 
 /* ---------- user actions ---------- */
@@ -2077,6 +2368,14 @@ function copyGame(idx){
 }
 
 /* ---------- winning check & analysis ---------- */
+function extractPrize(hit){
+  function rk(i){
+    return {amt: Number(hit['rnk' + i + 'WnAmt']) || 0, nope: Number(hit['rnk' + i + 'WnNope']) || 0, sum: Number(hit['rnk' + i + 'SumWnAmt']) || 0};
+  }
+  var r1 = rk(1);
+  if(!(r1.nope > 0 || r1.amt > 0)) return null;
+  return {r1: r1, r2: rk(2), r3: rk(3), totalSales: Number(hit.wholEpsdSumNtslAmt) || 0};
+}
 function fetchWinning(round){
   var url = 'https://www.dhlottery.co.kr/lt645/selectPstLt645InfoNew.do?srchDir=center&srchLtEpsd=' + encodeURIComponent(round);
   return fetchJSON(url, 4500).then(function(d){
@@ -2090,8 +2389,36 @@ function fetchWinning(round){
     nums.sort(function(a, b){ return a - b; });
     var ymd = String(hit.ltRflYmd || '');
     var ds = ymd.length === 8 ? ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8) : drawDateStr(round);
-    return {numbers: nums, bonus: bonus, date: ds};
+    return {numbers: nums, bonus: bonus, date: ds, prize: extractPrize(hit)};
   });
+}
+function fetchWinningStores(round){
+  var url = 'https://www.dhlottery.co.kr/wnprchsplcsrch/selectLtWnShp.do?srchLtEpsd=' + encodeURIComponent(round);
+  return fetchJSON(url, 4500).then(function(d){
+    var list = (d && d.data && d.data.list);
+    if(!Array.isArray(list) || !list.length) throw new Error('no winning store data');
+    var modeMap = {Q: '자동', M: '수동', B: '반자동'};
+    var stores = list.filter(function(x){ return x && Number(x.wnShpRnk) === 1; }).map(function(x){
+      return {
+        name: String(x.shpNm || '').trim(),
+        addr: String(x.shpAddr || x.befAddr || x.rdnm || '').trim(),
+        mode: String(x.atmtPsvYnTxt || '').trim() || (modeMap[x.atmtPsvYn] || ''),
+        region: String(x.region || '').trim()
+      };
+    }).filter(function(x){ return x.name; });
+    if(!stores.length) throw new Error('no rank 1 store');
+    return {round: Number(round), total: stores.length, stores: stores};
+  });
+}
+function fmtPrize(won){
+  won = Number(won) || 0;
+  if(won <= 0) return '-';
+  if(won >= 1e8){
+    var eok = Math.round((won / 1e8) * 10) / 10;
+    return toLocaleNum(eok) + '억 원';
+  }
+  if(won >= 1e4) return toLocaleNum(Math.round(won / 1e4)) + '만 원';
+  return toLocaleNum(won) + '원';
 }
 function analyzeRound(round, games, winNums, bonus, dateStr, source){
   var winSet = {};
@@ -2127,15 +2454,16 @@ function analyzeRound(round, games, winNums, bonus, dateStr, source){
   var high = winNums.filter(function(n){ return n >= 32; }).length;
   var low = 6 - high;
   var lines = [];
-  if(topObj && totalHits > 0) lines.push('‘' + topObj.strategy + '’ 전략이 게임당 평균 ' + topObj.avg.toFixed(1) + '개 적중으로 가장 좋았어요.');
-  else lines.push('이번 회차에는 3개 이상 맞힌 게임이 없었어요. 다음 회차엔 고정수·제외수를 조정해 볼 수 있어요.');
-  if(odd === 3) lines.push('당첨번호는 홀 ' + odd + ' : 짝 ' + even + ' 균형이었어요. 다음 회차도 3:3~4:2 균형 배분을 유지해 보세요.');
-  else if(odd > 3) lines.push('당첨번호가 홀 ' + odd + ' : 짝 ' + even + '로 홀수 쏠림이었어요. 다음 회차는 짝수 비중을 조금 늘려 보세요.');
-  else lines.push('당첨번호가 홀 ' + odd + ' : 짝 ' + even + '로 짝수 쏠림이었어요. 다음 회차는 홀수 비중을 조금 늘려 보세요.');
-  if(high >= 4) lines.push('고번호(32~45)가 ' + high + '개로 강세였어요. 다음 회차도 고번호 비중을 유지해 보세요.');
-  else if(high <= 1) lines.push('고번호(32~45)가 ' + high + '개로 약했어요. 다음 회차는 고번호(32~45)를 보강해 보세요.');
-  else lines.push('고번호(32~45) ' + high + '개 · 저번호 ' + low + '개로 균형이었어요. 다음 회차도 고·저번호를 고르게 담아 보세요.');
+  if(topObj && totalHits > 0) lines.push('‘' + topObj.strategy + '’ 전략이 게임당 평균 ' + topObj.avg.toFixed(1) + '개 적중' + (topObj.bestRank ? ' · ' + topObj.bestRank + '등' : '') + '으로 가장 좋았어요. 다음 추천 가중치에 반영했어요.');
+  else lines.push('이번 회차에는 3개 이상 맞힌 게임이 없었어요. 성적이 낮은 전략의 가중치를 낮춰 다음 추천에 반영했어요.');
+  if(odd === 3) lines.push('당첨번호는 홀 3 : 짝 3 균형이었어요. 다음 추천의 홀짝 가중치를 균형(홀 3 : 짝 3) 기준으로 맞췄어요.');
+  else if(odd > 3) lines.push('당첨번호가 홀 ' + odd + ' : 짝 ' + even + '로 홀수 쏠림이었어요. 다음 추천의 홀짝 가중치를 홀 ' + odd + ' : 짝 ' + even + ' 쪽으로 살짝 기울였어요.');
+  else lines.push('당첨번호가 홀 ' + odd + ' : 짝 ' + even + '로 짝수 쏠림이었어요. 다음 추천의 홀짝 가중치를 홀 ' + odd + ' : 짝 ' + even + ' 쪽으로 살짝 기울였어요.');
+  if(high >= 4) lines.push('고번호(32~45)가 ' + high + '개로 강세였어요. 다음 추천의 고번호(32~45) 패턴 점수를 올렸어요.');
+  else if(high <= 1) lines.push('고번호(32~45)가 ' + high + '개로 약했어요. 다음 추천의 고번호(32~45) 패턴 점수를 낮췄어요.');
+  else lines.push('고번호(32~45) ' + high + '개 · 저번호 ' + low + '개였어요. 다음 추천의 고번호(32~45) 패턴 점수에 반영했어요.');
   var hitRate = totalNumbers ? Math.round((totalHits / totalNumbers) * 1000) / 10 : 0;
+  var winSum = winNums.reduce(function(a, b){ return a + b; }, 0);
   return {
     round: round, date: dateStr || drawDateStr(round),
     numbers: winNums.slice().sort(function(a, b){ return a - b; }), bonus: bonus,
@@ -2144,7 +2472,7 @@ function analyzeRound(round, games, winNums, bonus, dateStr, source){
     totalHits: totalHits, totalNumbers: totalNumbers, hitRate: hitRate,
     bestRank: bestRank, winGames: winGames,
     strategies: strategies, topStrategy: topStrategy,
-    takeaway: {odd: odd, even: even, high: high, low: low, lines: lines}
+    takeaway: {odd: odd, even: even, high: high, low: low, sum: winSum, lines: lines}
   };
 }
 function openSheet(html){
@@ -2161,6 +2489,65 @@ function closeSheet(){
   rcSheetBody.innerHTML = '';
   document.body.style.overflow = '';
 }
+function prizeBlockHTML(report){
+  var p = report.prize, stores = report.stores;
+  var h = '<div class="rc-prize-box" id="rcPrizeBox">';
+  h += '<div class="rc-prize-title">🏆 회차 당첨 현황</div>';
+  if(p && p.r1){
+    var r1 = p.r1;
+    h += '<div class="rc-prize-grid">' +
+      '<div class="rc-prize-cell main"><span>1등 1인당</span><strong>약 ' + fmtPrize(r1.amt) + '</strong><em>' + toLocaleNum(r1.nope) + '명 당첨</em></div>' +
+      '<div class="rc-prize-cell"><span>1등 총 당첨금</span><strong>' + fmtPrize(r1.sum) + '</strong><em>1인 ' + toLocaleNum(r1.amt) + '원 × ' + toLocaleNum(r1.nope) + '명</em></div>' +
+    '</div>';
+    var rows = '';
+    if(p.r2 && p.r2.nope) rows += '<div class="rc-prize-row"><span class="rc-rnk">2등</span><b>' + toLocaleNum(p.r2.nope) + '명</b><span>1인당 ' + fmtPrize(p.r2.amt) + '</span></div>';
+    if(p.r3 && p.r3.nope) rows += '<div class="rc-prize-row"><span class="rc-rnk">3등</span><b>' + toLocaleNum(p.r3.nope) + '명</b><span>1인당 ' + fmtPrize(p.r3.amt) + '</span></div>';
+    if(rows) h += '<div class="rc-prize-rows">' + rows + '</div>';
+  } else {
+    h += '<p class="rc-prize-none">이 회차의 당첨 현황(당첨자 수·당첨금)을 불러오지 못했어요. 직접 입력한 회차이거나 동행복권 정보가 아직 공개되지 않았을 수 있어요.</p>';
+  }
+  h += '<div class="rc-store-head">📍 1등 배출 판매점' + (stores && stores.length ? ' <b>' + stores.length + '곳</b>' : '') + '</div>';
+  if(stores && stores.length){
+    h += '<ul class="rc-store-list">';
+    stores.forEach(function(s){
+      var modeCls = s.mode === '수동' ? ' manual' : (s.mode === '반자동' ? ' semi' : ' auto');
+      h += '<li class="rc-store-item"><div class="rc-store-top"><b class="rc-store-name">' + esc(s.name) + '</b>' +
+        (s.mode ? '<span class="rc-mode' + modeCls + '">' + esc(s.mode) + '</span>' : '') + '</div>' +
+        '<div class="rc-store-addr">' + esc(s.addr || '') + '</div></li>';
+    });
+    h += '</ul>';
+  } else {
+    h += '<p class="rc-prize-none">1등 배출 판매점 정보를 불러오지 못했어요.</p>';
+  }
+  h += '</div>';
+  return h;
+}
+function learnBlockHTML(learn){
+  if(!learn) return '';
+  var changes = learn.changes || [];
+  var h = '<div class="rc-learnbox" id="rcLearnBox">';
+  h += '<div class="rc-learnbox-title">🧠 학습 완료: 이번 회차 결과를 다음 추천 가중치에 자동 반영했어요</div>';
+  h += '<div class="rc-learnbox-sub">누적 ' + (learn.count || 0) + '회 분석 · 우세 전략: ' + esc(learn.top || '-') + (learn.topWeight ? ' (가중치 ' + Number(learn.topWeight).toFixed(2) + ')' : '') + '</div>';
+  if(changes.length){
+    h += '<div class="rc-learn-list">';
+    changes.forEach(function(c){
+      var cls = c.delta > 0 ? ' up' : (c.delta < 0 ? ' down' : '');
+      var dTxt = (c.delta > 0 ? '+' : '') + Number(c.delta).toFixed(2);
+      h += '<div class="rc-learn-row' + cls + '"><span class="rc-tag">' + esc(c.strategy) + '</span>' +
+        '<span class="rc-learn-arrow">' + Number(c.before).toFixed(2) + ' → <b>' + Number(c.after).toFixed(2) + '</b></span>' +
+        '<span class="rc-learn-delta">' + dTxt + '</span>' +
+        '<span class="rc-learn-rank">' + (c.bestRank ? c.bestRank + '등' : '낙첨') + '</span></div>';
+    });
+    h += '</div>';
+  }
+  var pt = learn.pattern;
+  if(pt && pt.samples){
+    var odd = Math.round(pt.oddAvg * 10) / 10, even = Math.round((6 - pt.oddAvg) * 10) / 10;
+    h += '<div class="rc-learn-pattern">홀짝 성향 홀 ' + odd + ' : 짝 ' + even + ' · 고번호(32~45) 평균 ' + Number(pt.highAvg).toFixed(1) + '개 · 합계 목표 ' + Math.round(pt.sumAvg) + (pt.sumMin != null && pt.sumMax != null ? ' (관측 ' + (pt.sumMin === pt.sumMax ? pt.sumMin : pt.sumMin + '~' + pt.sumMax) + ')' : '') + ' → 다음 추천 점수에 반영</div>';
+  }
+  h += '</div>';
+  return h;
+}
 function renderReportSheet(report, justFinished){
   var html = '<div class="rc-rep-head"><div class="rc-rep-kicker">적중 분석</div><h2 class="rc-sheet-title" id="rcSheetTitle">제' + report.round + '회 적중 분석</h2><div class="rc-rep-date">' + esc(report.date) + ' 추첨</div></div>';
   html += '<div class="rc-rep-win"><span class="rc-rep-win-label">당첨번호</span><div class="rc-balls sm">' + report.numbers.map(function(n){ return ballHTML(n, {sm: true}); }).join('') + '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {sm: true, bonus: true}) + '</div></div>';
@@ -2168,6 +2555,7 @@ function renderReportSheet(report, justFinished){
     '<div class="rc-sum-cell"><span>적중 번호 수</span><strong>' + report.totalHits + ' / ' + report.totalNumbers + '</strong><em>적중률 ' + report.hitRate + '%</em></div>' +
     '<div class="rc-sum-cell' + (report.bestRank ? ' gold' : '') + '"><span>최고 순위</span><strong>' + (report.bestRank ? report.bestRank + '등' : '낙첨') + '</strong><em>' + (report.winGames ? report.winGames + '게임 당첨' : '당첨 게임 없음') + '</em></div>' +
   '</div>';
+  html += prizeBlockHTML(report);
   html += '<div class="rc-rep-sec-title">게임별 결과 · ' + report.games.length + '게임 / ' + toLocaleNum(report.spent) + '원</div><div class="rc-rep-games">';
   report.games.forEach(function(g, i){
     var hitSet = {};
@@ -2190,17 +2578,26 @@ function renderReportSheet(report, justFinished){
       '<span class="rc-strat-num">평균 ' + s.avg.toFixed(1) + '개 · ' + (s.bestRank ? s.bestRank + '등' : '낙첨') + '</span></div>';
   });
   html += '</div>';
-  html += '<div class="rc-takeaway"><div class="rc-takeaway-title">다음 회차 힌트</div><ul>' + report.takeaway.lines.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+  html += learnBlockHTML(report.learned);
+  html += '<div class="rc-takeaway"><div class="rc-takeaway-title">다음 회차 자동 반영</div><ul>' + report.takeaway.lines.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
   html += '<div class="rc-rep-foot">' + (justFinished ? ('제' + lotto.round + '회가 새로 시작됐어요 · 지난 회차 분석에 저장됨') : '저장된 지난 회차 분석 기록이에요') + '</div>';
   html += '<button type="button" class="primary rc-sheet-close" id="rcSheetClose">확인</button>';
   openSheet(html);
 }
-function finishRound(round, numbers, bonus, dateStr, source){
+function finishRound(round, numbers, bonus, dateStr, source, extra){
+  extra = extra || {};
   var report = analyzeRound(round, lotto.games, numbers, bonus, dateStr, source);
+  recordExtraDraw(round, numbers, bonus, dateStr);
+  report.learned = applyLearning(report, round);
+  report.prize = extra.prize || null;
+  report.stores = Array.isArray(extra.stores) ? extra.stores : null;
+  report.storesError = !!extra.storesError;
   lotto.history = [report].concat(lotto.history.filter(function(h){ return h && h.round !== round; })).slice(0, 12);
   lotto.round = Math.max(round + 1, upcomingDraw().round);
   lotto.games = [];
+  recomputeStats();
   saveLotto();
+  updatePill();
   renderLotto();
   renderReportSheet(report, true);
 }
@@ -2234,9 +2631,16 @@ function onCheckClick(){
   if(!lotto.games.length) return;
   var round = lotto.round;
   openSheet('<div class="rc-sheet-loading"><div class="spinner"></div><p>제' + round + '회 당첨번호를 확인하는 중…</p></div>');
+  var storesP = fetchWinningStores(round).then(function(r){ return r; }).catch(function(){ return {error: true}; });
   fetchWinning(round).then(function(win){
-    if(lotto.round !== round) return;
-    finishRound(round, win.numbers, win.bonus, win.date, 'live');
+    return storesP.then(function(sr){
+      if(lotto.round !== round) return;
+      finishRound(round, win.numbers, win.bonus, win.date, 'live', {
+        prize: win.prize || null,
+        stores: (sr && Array.isArray(sr.stores)) ? sr.stores : null,
+        storesError: !!(sr && sr.error)
+      });
+    });
   }).catch(function(){
     if(lotto.round === round) openManualModal(round);
   });
@@ -2266,6 +2670,10 @@ tabbar.addEventListener('click', function(e){
 });
 rcGenerate.addEventListener('click', onGenerateClick);
 rcCheck.addEventListener('click', onCheckClick);
+if(rcLearnReset) rcLearnReset.addEventListener('click', function(){
+  resetLearned();
+  toast('학습 가중치를 초기화했어요 · 다음 추천부터 기본 가중치로 돌아가요');
+});
 rcOptToggle.addEventListener('click', function(){ lotto.optOpen = !lotto.optOpen; renderOptions(); });
 [rcPinGrid, rcExcGrid].forEach(function(grid){
   grid.addEventListener('click', function(e){
@@ -2314,14 +2722,18 @@ rcSheet.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && !rcSheet.hidden && !rcSheetBody.querySelector('.rc-sheet-loading')) closeSheet();
 });
-window.__lottoRec = {generateSet: generateSet, analyzeRound: analyzeRound, upcomingDraw: upcomingDraw, fetchWinning: fetchWinning, drawDateStr: drawDateStr};
+window.__lottoRec = {
+  generateSet: generateSet, analyzeRound: analyzeRound, upcomingDraw: upcomingDraw, fetchWinning: fetchWinning,
+  fetchWinningStores: fetchWinningStores, drawDateStr: drawDateStr, fmtPrize: fmtPrize,
+  effectiveStats: function(){ return EFF; }, learned: function(){ return lotto.learned; }, allocateStrategySlots: allocateStrategySlots
+};
 
 /* ================= init ================= */
 function init(){
   loadPrefs();
   initMap();
-  initStats();
   loadLotto();
+  initStats();
   buildNumGrids();
   renderLotto();
   state.tab = 'route';
