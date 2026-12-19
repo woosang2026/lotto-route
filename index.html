@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1210">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="로또루트">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -217,6 +220,7 @@ svg{display:block}
 
 /* ---------- toast ---------- */
 .foot{margin:18px 24px 0;text-align:center;font-size:10px;line-height:1.55;color:#55685f;letter-spacing:-.005em}
+.ver-tag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:9px;font-weight:700;color:#6f857b;font-variant-numeric:tabular-nums;letter-spacing:0;vertical-align:1px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:100;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:999px;background:#1b2c26;border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 34px rgba(0,0,0,.55);font-size:12.5px;font-weight:600;color:#e8f4ef;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .22s,transform .22s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -354,7 +358,16 @@ svg{display:block}
 .rc-sum-cell em{display:block;margin-top:1px;font-style:normal;font-size:10.5px;color:var(--muted)}
 .rc-sum-cell.gold strong{color:var(--gold)}
 .rc-rep-sec-title{margin:16px 2px 7px;font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.03em}
-.rc-rep-games{display:flex;flex-direction:column;gap:7px}
+.rc-rep-games{display:flex;flex-direction:column;gap:12px}
+.rc-rep-set{padding:9px;border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(16,185,129,.085) 0%,rgba(16,185,129,.028) 55%,rgba(16,185,129,.012) 100%);border:1px solid rgba(16,185,129,.28);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.rc-rep-set-head{display:flex;align-items:center;gap:6px;padding:1px 3px 8px;margin-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.rc-rep-set-label{display:inline-flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap}
+.rc-rep-set-ico{font-size:12.5px;line-height:1;flex:none;align-self:center}
+.rc-rep-set-no{font-size:14px;font-weight:800;letter-spacing:-.03em;color:#b9f4de}
+.rc-rep-set-amount{font-size:12px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rc-rep-set-sum{margin-left:auto;flex:none;font-size:10px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.rc-rep-set-sum.win{color:var(--gold)}
+.rc-rep-set-games{display:flex;flex-direction:column;gap:6px}
 .rc-rep-game{padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .rc-rep-game-head{display:flex;align-items:center;gap:6px;margin-bottom:7px}
 .rc-rep-game-no{font-size:11px;font-weight:800;color:var(--text-2)}
@@ -393,6 +406,8 @@ svg{display:block}
 .rc-prize-row b{color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
 .rc-rnk{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 5px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:9.5px;font-weight:800;color:var(--dim)}
 .rc-prize-none{margin-top:8px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+.rc-prize-loading{color:#9fe9cd}
+.rc-backfill-note{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1);font-size:10px;line-height:1.45;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
 .rc-store-head{margin-top:11px;font-size:10.5px;font-weight:800;color:#cfe8de;letter-spacing:.01em}
 .rc-store-head b{color:var(--gold)}
 .rc-store-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -623,7 +638,7 @@ svg{display:block}
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="foot" id="foot">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1254회</footer>
+  <footer class="foot" id="foot">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1254회<span class="ver-tag" id="appVer">v1.6</span></footer>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="tab-btn on" data-tab="route" role="tab" aria-selected="true">
@@ -659,6 +674,7 @@ var NOMINATIM = 'https://nominatim.openstreetmap.org';
 var PHOTON = 'https://photon.komoot.io/api/';
 var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 var APP_URL = 'https://woosang2026.github.io/lotto-route/';
+var APP_VERSION = 'v1.6';
 var SAMPLE_PRESETS = [
   {o:'모란역', d:'잠실역'},
   {o:'분당', d:'잠실'},
@@ -1768,7 +1784,7 @@ function recomputeStats(){
 
   // reflect live-merged stats in the footer
   var foot = $('foot');
-  if(foot) foot.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + E.fromDraw + '~' + E.latestRound + '회';
+  if(foot) foot.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + E.fromDraw + '~' + E.latestRound + '회<span class="ver-tag" id="appVer">' + APP_VERSION + '</span>';
   updatePill();
 }
 function initStats(){
@@ -2439,7 +2455,7 @@ function analyzeRound(round, games, winNums, bonus, dateStr, source){
     st.games++; st.hits += mainMatches;
     if(bonusMatched) st.bonusHits++;
     if(rank && (!st.bestRank || rank < st.bestRank)) st.bestRank = rank;
-    return {n: g.n.slice(), strategy: g.strategy, hits: mainMatches, hitNums: hitNums, bonusMatched: bonusMatched, rank: rank, rankText: RANK_TEXT[rank]};
+    return {n: g.n.slice(), strategy: g.strategy, setId: coerceSetId(g.setId), hits: mainMatches, hitNums: hitNums, bonusMatched: bonusMatched, rank: rank, rankText: RANK_TEXT[rank]};
   });
   var strategies = stratOrder.map(function(key){
     var st = stratMap[key];
@@ -2484,15 +2500,99 @@ function openSheet(html){
     if(f){ try { f.focus(); } catch(e){} }
   }, 30);
 }
+var reportSheetRound = null;
 function closeSheet(){
   rcSheet.hidden = true;
   rcSheetBody.innerHTML = '';
   document.body.style.overflow = '';
+  reportSheetRound = null;
 }
-function prizeBlockHTML(report){
+// Group report games the same way as the 번호 추천 tab: by setId, and for older
+// saved reports without setId (before 5-game sets), chunk consecutive games in 5s.
+function reportSets(games){
+  var out = [], pending = [];
+  function flush(){
+    for(var i = 0; i < pending.length; i += 5){
+      out.push({id: null, items: pending.slice(i, i + 5)});
+    }
+    pending = [];
+  }
+  (games || []).forEach(function(g, idx){
+    var sid = coerceSetId(g.setId);
+    if(sid){
+      flush();
+      var last = out.length ? out[out.length - 1] : null;
+      if(last && last.id === sid){ last.items.push({g: g, index: idx}); }
+      else out.push({id: sid, items: [{g: g, index: idx}]});
+    } else {
+      pending.push({g: g, index: idx});
+    }
+  });
+  flush();
+  out.forEach(function(set, si){
+    set.no = si + 1;
+    set.spent = set.items.length * 1000;
+    set.hits = 0; set.bestRank = 0; set.winGames = 0;
+    set.items.forEach(function(it, gi){
+      it.letter = gi < 26 ? String.fromCharCode(65 + gi) : String(gi + 1);
+      var gg = it.g;
+      set.hits += Number(gg.hits) || 0;
+      if(gg.rank){ set.winGames++; if(!set.bestRank || gg.rank < set.bestRank) set.bestRank = gg.rank; }
+    });
+  });
+  return out;
+}
+function reportNeedsMetaBackfill(report){
+  return !!report && (report.prize === undefined || report.stores === undefined);
+}
+function backfillReportMeta(report, onDone){
+  var round = Number(report.round);
+  var winP = fetchWinning(round).then(function(w){ return {ok: true, prize: w.prize || null}; }).catch(function(){ return {ok: false, prize: null}; });
+  var storeP = fetchWinningStores(round).then(function(s){ return {ok: true, stores: (s && Array.isArray(s.stores)) ? s.stores : null}; }).catch(function(){ return {ok: false, stores: null}; });
+  Promise.all([winP, storeP]).then(function(res){
+    var win = res[0], store = res[1], any = false;
+    if(win.ok){ report.prize = win.prize; any = true; }
+    if(store.ok && store.stores){ report.stores = store.stores; report.storesError = false; any = true; }
+    else if(store.ok){ report.stores = null; report.storesError = true; any = true; } // dhlottery had no store data → cache the fact as unavailable
+    // A failed request leaves the field missing so the next open retries.
+    if(any){ report.backfilledAt = Date.now(); saveLotto(); }
+    if(onDone) onDone({any: any, prizeOk: win.ok, storesOk: !!(store.ok && store.stores)});
+  });
+}
+function openSavedReport(idx){
+  var report = lotto.history[idx];
+  if(!report) return;
+  var round = Number(report.round);
+  var L = lotto.learned || defaultLearned();
+  var rounds = Array.isArray(L.rounds) ? L.rounds : [];
+  // Already-analyzed round from before automatic learning existed (or after 학습 초기화):
+  // run the learning update now so the sheet shows the 🧠 학습 완료/반영 summary.
+  if(!report.learned || rounds.indexOf(round) < 0){
+    report.learned = applyLearning(report, round);
+    recordExtraDraw(report.round, report.numbers, report.bonus, report.date);
+    recomputeStats();
+    saveLotto();
+    renderLotto();
+  }
+  if(!reportNeedsMetaBackfill(report)){ renderReportSheet(report, false); return; }
+  reportSheetRound = round;
+  renderReportSheet(report, false, {backfill: 'loading'});
+  backfillReportMeta(report, function(res){
+    if(rcSheet.hidden || reportSheetRound !== round) return;
+    var box = document.getElementById('rcPrizeBox');
+    if(!box || box.getAttribute('data-round') !== String(round)) return;
+    box.outerHTML = prizeBlockHTML(report, {backfill: (res && !res.any) ? 'failed' : null});
+  });
+}
+function prizeBlockHTML(report, opts){
+  opts = opts || {};
   var p = report.prize, stores = report.stores;
-  var h = '<div class="rc-prize-box" id="rcPrizeBox">';
+  var h = '<div class="rc-prize-box" id="rcPrizeBox" data-round="' + esc(report.round) + '">';
   h += '<div class="rc-prize-title">🏆 회차 당첨 현황</div>';
+  if(opts.backfill === 'loading'){
+    h += '<p class="rc-prize-none rc-prize-loading">이전에 저장된 리포트예요 · 동행복권에서 당첨 현황과 1등 배출 판매점을 불러오는 중…</p></div>';
+    return h;
+  }
   if(p && p.r1){
     var r1 = p.r1;
     h += '<div class="rc-prize-grid">' +
@@ -2519,6 +2619,7 @@ function prizeBlockHTML(report){
   } else {
     h += '<p class="rc-prize-none">1등 배출 판매점 정보를 불러오지 못했어요.</p>';
   }
+  if(report.backfilledAt) h += '<div class="rc-backfill-note">동행복권에서 당첨 현황·1등 배출 판매점을 불러와 저장했어요</div>';
   h += '</div>';
   return h;
 }
@@ -2548,23 +2649,35 @@ function learnBlockHTML(learn){
   h += '</div>';
   return h;
 }
-function renderReportSheet(report, justFinished){
+function renderReportSheet(report, justFinished, opts){
+  opts = opts || {};
+  reportSheetRound = Number(report.round);
+  var sets = reportSets(report.games || []);
   var html = '<div class="rc-rep-head"><div class="rc-rep-kicker">적중 분석</div><h2 class="rc-sheet-title" id="rcSheetTitle">제' + report.round + '회 적중 분석</h2><div class="rc-rep-date">' + esc(report.date) + ' 추첨</div></div>';
   html += '<div class="rc-rep-win"><span class="rc-rep-win-label">당첨번호</span><div class="rc-balls sm">' + report.numbers.map(function(n){ return ballHTML(n, {sm: true}); }).join('') + '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {sm: true, bonus: true}) + '</div></div>';
   html += '<div class="rc-rep-summary">' +
     '<div class="rc-sum-cell"><span>적중 번호 수</span><strong>' + report.totalHits + ' / ' + report.totalNumbers + '</strong><em>적중률 ' + report.hitRate + '%</em></div>' +
     '<div class="rc-sum-cell' + (report.bestRank ? ' gold' : '') + '"><span>최고 순위</span><strong>' + (report.bestRank ? report.bestRank + '등' : '낙첨') + '</strong><em>' + (report.winGames ? report.winGames + '게임 당첨' : '당첨 게임 없음') + '</em></div>' +
   '</div>';
-  html += prizeBlockHTML(report);
-  html += '<div class="rc-rep-sec-title">게임별 결과 · ' + report.games.length + '게임 / ' + toLocaleNum(report.spent) + '원</div><div class="rc-rep-games">';
-  report.games.forEach(function(g, i){
-    var hitSet = {};
-    g.hitNums.forEach(function(n){ hitSet[n] = 1; });
-    var balls = g.n.map(function(n){ return ballHTML(n, {xs: true, hit: !!hitSet[n]}); }).join('');
-    if(g.bonusMatched) balls += '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {xs: true, bonus: true, hit: true});
-    var resTxt = g.hits + '개 적중' + (g.rank ? ' · ' + g.rankText : '');
-    if(g.rank === 2) resTxt += ' (+보너스)';
-    html += '<div class="rc-rep-game"><div class="rc-rep-game-head"><span class="rc-rep-game-no">게임 ' + (i + 1) + '</span><span class="rc-tag">' + esc(g.strategy) + '</span><span class="rc-result' + (g.rank ? ' win' : '') + '">' + resTxt + '</span></div><div class="rc-balls xs">' + balls + '</div></div>';
+  html += prizeBlockHTML(report, opts);
+  html += '<div class="rc-rep-sec-title">게임별 결과 · ' + sets.length + '세트 · ' + report.games.length + '게임 / ' + toLocaleNum(report.spent) + '원</div><div class="rc-rep-games">';
+  sets.forEach(function(set){
+    var sumTxt = '총 ' + set.hits + '개 적중' + (set.bestRank ? ' · 최고 ' + set.bestRank + '등' : '');
+    html += '<section class="rc-rep-set" data-set-no="' + set.no + '" aria-label="' + set.no + '세트">' +
+      '<div class="rc-rep-set-head">' +
+        '<span class="rc-rep-set-label"><span class="rc-rep-set-ico" aria-hidden="true">🎫</span> <strong class="rc-rep-set-no">' + set.no + '세트</strong> <span class="rc-rep-set-amount">· ' + toLocaleNum(set.spent) + '원</span></span>' +
+        '<span class="rc-rep-set-sum' + (set.bestRank ? ' win' : '') + '">' + sumTxt + '</span>' +
+      '</div><div class="rc-rep-set-games">';
+    set.items.forEach(function(it){
+      var g = it.g, i = it.index, hitSet = {};
+      (g.hitNums || []).forEach(function(n){ hitSet[n] = 1; });
+      var balls = g.n.map(function(n){ return ballHTML(n, {xs: true, hit: !!hitSet[n]}); }).join('');
+      if(g.bonusMatched) balls += '<span class="rc-plus">+</span>' + ballHTML(report.bonus, {xs: true, bonus: true, hit: true});
+      var resTxt = g.hits + '개 적중' + (g.rank ? ' · ' + g.rankText : '');
+      if(g.rank === 2) resTxt += ' (+보너스)';
+      html += '<div class="rc-rep-game" data-set="' + set.no + '" data-letter="' + it.letter + '" data-game="' + (i + 1) + '"><div class="rc-rep-game-head"><span class="rc-rep-game-no">게임 ' + it.letter + '</span><span class="rc-tag">' + esc(g.strategy) + '</span><span class="rc-result' + (g.rank ? ' win' : '') + '">' + resTxt + '</span></div><div class="rc-balls xs">' + balls + '</div></div>';
+    });
+    html += '</div></section>';
   });
   html += '</div>';
   html += '<div class="rc-rep-sec-title">전략별 성적</div><div class="rc-strat-list">';
@@ -2693,7 +2806,7 @@ rcHistoryList.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.rc-hist') : null;
   if(!b) return;
   var idx = Number(b.getAttribute('data-hist'));
-  if(lotto.history[idx]) renderReportSheet(lotto.history[idx], false);
+  openSavedReport(idx);
 });
 rcSheetBody.addEventListener('input', function(e){
   var t = e.target;
