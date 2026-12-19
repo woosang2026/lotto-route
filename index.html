@@ -130,8 +130,19 @@ svg{display:block}
 #mapView[hidden],#listView[hidden]{display:none}
 
 .map-wrap{position:relative;margin:10px 16px 0;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);background:#0c1713;box-shadow:0 16px 36px rgba(0,0,0,.36)}
-#map{width:100%;height:350px}
+/* 지도는 기본 '고정' — 한 손가락 세로 스와이프는 늘 페이지 스크롤. '지도 이동'을 켰을 때만 지도를 끈다. */
+#map{width:100%;height:270px;touch-action:pan-y;-ms-touch-action:pan-y}
+.map-wrap.movable #map{touch-action:none;-ms-touch-action:none}
 .leaflet-container{background:#0c1713;font-family:inherit}
+.map-move{position:absolute;right:10px;top:10px;z-index:850;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.map-move-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;background:rgba(10,18,16,.86);border:1px solid rgba(255,255,255,.14);font-size:11.5px;font-weight:700;color:#d7e8e1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.map-move-btn:active{background:rgba(24,39,33,.95)}
+.map-move-btn.on{background:var(--emerald);border-color:transparent;color:#04150f;box-shadow:0 5px 16px rgba(16,185,129,.32)}
+.map-zoom{display:flex;flex-direction:column;width:32px;border-radius:10px;overflow:hidden;background:rgba(10,18,16,.86);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.map-zoom[hidden]{display:none}
+.map-zoom button{width:32px;height:32px;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;color:#d7e8e1}
+.map-zoom button+button{border-top:1px solid rgba(255,255,255,.1)}
+.map-zoom button:active{background:rgba(16,185,129,.16)}
 .esri-base{filter:brightness(.55) contrast(1.12) saturate(.7)}
 .esri-ref{filter:brightness(.85) contrast(1.2) saturate(.8)}
 .leaflet-control-attribution{background:rgba(10,18,16,.74)!important;color:#7d938b!important;font-size:9px!important;line-height:1.5!important;padding:1px 6px!important;border-radius:8px 0 0 0}
@@ -469,7 +480,15 @@ svg{display:block}
   </section>
 
   <section id="mapView" hidden aria-label="경로 지도">
-    <div class="map-wrap"><div id="map"></div><div class="map-legend" id="mapLegend" aria-hidden="true"><span><i class="o"></i>출발</span><span><i class="d"></i>도착</span></div></div>
+    <div class="map-wrap" id="mapWrap"><div id="map"></div><div class="map-legend" id="mapLegend" aria-hidden="true"><span><i class="o"></i>출발</span><span><i class="d"></i>도착</span></div>
+      <div class="map-move" id="mapMove">
+        <button type="button" class="map-move-btn" id="mapMoveToggle" aria-pressed="false">🔓 지도 이동</button>
+        <div class="map-zoom" id="mapZoom" hidden>
+          <button type="button" id="mapZoomIn" aria-label="지도 확대">+</button>
+          <button type="button" id="mapZoomOut" aria-label="지도 축소">−</button>
+        </div>
+      </div>
+    </div>
     <div class="map-empty" id="mapEmpty" hidden></div>
     <div class="top-pick" id="topPick" hidden></div>
     <button type="button" class="link-all" id="linkAll" hidden>목록에서 모두 보기 →</button>
@@ -618,11 +637,13 @@ var state = {
   stage: 'loading',
   storesReady: false,
   edited: {origin: false, dest: false},
-  lastFitKey: null
+  lastFitKey: null,
+  mapMovable: false
 };
 window.__lotto = state;
 
 var map = null, routeLayer = null, storeLayer = null, idleStack = null;
+var mapWrapEl = $('mapWrap'), mapMoveToggle = $('mapMoveToggle'), mapZoomEl = $('mapZoom'), mapZoomIn = $('mapZoomIn'), mapZoomOut = $('mapZoomOut');
 var routeCache = {};
 var suggestItems = [], activeField = null, suggestTimer = null, suggestSeq = 0;
 var toastTimer = null;
@@ -1326,7 +1347,7 @@ function initMap(){
     attributionControl: true,
     scrollWheelZoom: false,
     doubleClickZoom: false,
-    dragging: true
+    dragging: false
   }).setView([36.4, 127.8], 7);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, minZoom: 5, className: 'esri-base', zIndex: 1,
@@ -1337,7 +1358,49 @@ function initMap(){
   }).addTo(map);
   routeLayer = L.layerGroup().addTo(map);
   storeLayer = L.layerGroup().addTo(map);
+  map.on('zoomend', syncMapZoomButtons);
+  setMapMovable(false);
   window.__lottoMap = map;
+}
+/* 지도 스크롤 잠금: 기본은 지도 고정(페이지 스크롤 우선), '지도 이동'을 켰을 때만 끌어서 이동 + +/− 확대·축소 */
+function setMapMovable(on){
+  state.mapMovable = !!on;
+  if(map){
+    if(state.mapMovable) map.dragging.enable(); else map.dragging.disable();
+  }
+  if(mapWrapEl) mapWrapEl.classList.toggle('movable', state.mapMovable);
+  if(mapMoveToggle){
+    mapMoveToggle.classList.toggle('on', state.mapMovable);
+    mapMoveToggle.setAttribute('aria-pressed', state.mapMovable ? 'true' : 'false');
+    mapMoveToggle.textContent = state.mapMovable ? '🔒 지도 고정' : '🔓 지도 이동';
+  }
+  if(mapZoomEl) mapZoomEl.hidden = !state.mapMovable;
+  syncMapZoomButtons();
+}
+function syncMapZoomButtons(){
+  if(!map || !mapZoomIn || !mapZoomOut) return;
+  var z = map.getZoom();
+  mapZoomIn.disabled = z >= map.getMaxZoom();
+  mapZoomOut.disabled = z <= map.getMinZoom();
+}
+if(mapMoveToggle){
+  mapMoveToggle.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    setMapMovable(!state.mapMovable);
+  });
+}
+if(mapZoomIn){
+  mapZoomIn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(map && state.mapMovable) map.zoomIn();
+  });
+}
+if(mapZoomOut){
+  mapZoomOut.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(map && state.mapMovable) map.zoomOut();
+  });
 }
 function endIcon(kind){
   return L.divIcon({className: '', html: '<div class="map-end ' + kind + '"></div>', iconSize: [0, 0], iconAnchor: [0, 0]});
@@ -1382,6 +1445,7 @@ function ensureMapFit(force){
     var ll = state.route.coords.map(function(c){ return [c[0], c[1]]; });
     map.fitBounds(L.latLngBounds(ll), {padding: [30, 30]});
     state.lastFitKey = state.routeKey;
+    setMapMovable(false);
   }
 }
 function setView(v){
