@@ -221,6 +221,10 @@ svg{display:block}
 /* ---------- toast ---------- */
 .foot{margin:18px 24px 0;text-align:center;font-size:10px;line-height:1.55;color:#55685f;letter-spacing:-.005em}
 .ver-tag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:9px;font-weight:700;color:#6f857b;font-variant-numeric:tabular-nums;letter-spacing:0;vertical-align:1px}
+.foot-tools{display:inline-flex;align-items:center;gap:4px;margin-left:5px;vertical-align:1px}
+.foot-tools .ver-tag{margin-left:0;vertical-align:0}
+.refresh-btn{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 7px;border-radius:999px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#8fe7c7;font-size:9px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+.refresh-btn:active{background:rgba(16,185,129,.24);border-color:rgba(16,185,129,.5)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:100;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:999px;background:#1b2c26;border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 34px rgba(0,0,0,.55);font-size:12.5px;font-weight:600;color:#e8f4ef;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .22s,transform .22s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -246,6 +250,9 @@ svg{display:block}
 .rc-sep{color:var(--dim)}
 #rcWhen{font-size:12px;font-weight:700;color:#cfe8de;letter-spacing:-.01em}
 .rc-round-sub{margin-top:3px;font-size:10.5px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.rc-cloud{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);font-size:9.5px;font-weight:700;color:#8fe7c7;letter-spacing:-.01em;white-space:nowrap;line-height:1.4}
+.rc-cloud[data-status="synced"]{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.38);color:#b5f5dd}
+.rc-cloud[data-status="offline"]{background:rgba(248,113,113,.09);border-color:rgba(248,113,113,.32);color:#fca5a5}
 .rc-spend-badge{flex:none;text-align:right;padding:7px 9px 6px;border-radius:12px;background:rgba(10,18,16,.55);border:1px solid rgba(255,255,255,.07)}
 .rc-spend-cap{display:block;font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.04em}
 .rc-spend-line{margin-top:1px;display:flex;align-items:baseline;justify-content:flex-end;gap:3px;white-space:nowrap}
@@ -672,6 +679,7 @@ svg{display:block}
           <span class="rc-kicker">다음 추첨</span>
           <div class="rc-round-line"><strong id="rcRound">제1255회</strong><span class="rc-sep">·</span><span id="rcWhen">토 20:35 추첨</span></div>
           <div class="rc-round-sub" id="rcRoundSub">12월 19일 (토) 추첨</div>
+          <span class="rc-cloud" id="cloudStatus" data-status="auto" role="status" aria-live="polite"><span id="cloudStatusTxt">☁️ 자동저장</span></span>
         </div>
         <div class="rc-spend-badge">
           <span class="rc-spend-cap">이번 회차 누적</span>
@@ -733,7 +741,7 @@ svg{display:block}
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="foot" id="foot">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1254회<span class="ver-tag" id="appVer">v1.7</span></footer>
+  <footer class="foot" id="foot"><span id="footText">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1255회</span><span class="foot-tools"><span class="ver-tag" id="appVer">v1.8</span><button type="button" class="refresh-btn" id="refreshBtn" aria-label="캐시를 건너뛰고 최신 버전으로 새로고침">↻ 새로고침</button></span></footer>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="tab-btn on" data-tab="route" role="tab" aria-selected="true">
@@ -769,7 +777,7 @@ var NOMINATIM = 'https://nominatim.openstreetmap.org';
 var PHOTON = 'https://photon.komoot.io/api/';
 var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 var APP_URL = 'https://woosang2026.github.io/lotto-route/';
-var APP_VERSION = 'v1.7';
+var APP_VERSION = 'v1.8';
 var SAMPLE_PRESETS = [
   {o:'모란역', d:'잠실역'},
   {o:'분당', d:'잠실'},
@@ -830,6 +838,11 @@ function readJSON(key, fallback){
   catch(e){ return fallback; }
 }
 function writeJSON(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function hardRefresh(){
+  try { location.replace(location.pathname + '?v=' + Date.now()); }
+  catch(e){ try { location.reload(); } catch(e2){} }
+}
+var refreshBtn = $('refreshBtn');
 function fmtClock(sec){
   if(sec == null || !isFinite(sec)) return '–';
   var m = Math.round(sec / 60);
@@ -1764,6 +1777,7 @@ var WEEK_MS = 7 * 864e5;
 var RANK_TEXT = {0: '미당첨', 1: '1등', 2: '2등', 3: '3등', 4: '4등', 5: '5등'};
 var ST = null, EFF = null;
 var lotto = {round: 1255, games: [], history: [], pinned: [], excluded: [], optOpen: false, extraDraws: [], learned: null};
+var lottoUpdatedAt = 0;
 var recRngSeed = (Date.now() ^ 0x9e3779b9) >>> 0;
 
 var routeTab = $('routeTab'), recommendTab = $('recommendTab'), tabbar = $('tabbar');
@@ -1880,8 +1894,8 @@ function recomputeStats(){
   coldOrder.slice(0, 20).forEach(function(n){ ST.coldTop20[n] = 1; });
 
   // reflect live-merged stats in the footer
-  var foot = $('foot');
-  if(foot) foot.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + E.fromDraw + '~' + E.latestRound + '회<span class="ver-tag" id="appVer">' + APP_VERSION + '</span>';
+  var footText = $('footText');
+  if(footText) footText.innerHTML = '동행복권 공개 데이터 기준 · 판매점 <span id="footCount">' + toLocaleNum(state.stores.length || 0) + '</span>곳 · 추첨결과 제' + E.fromDraw + '~' + E.latestRound + '회';
   updatePill();
 }
 function initStats(){
@@ -2332,12 +2346,157 @@ function generateSet(){
 
 /* ---------- persistence ---------- */
 function saveLotto(){
-  writeJSON(STORAGE.lotto, {
+  lottoUpdatedAt = Math.max(Date.now(), (lottoUpdatedAt || 0) + 1);
+  var rec = {
     round: lotto.round, games: lotto.games, history: lotto.history, pinned: lotto.pinned, excluded: lotto.excluded,
-    extraDraws: lotto.extraDraws || [], learned: lotto.learned || defaultLearned()
-  });
+    extraDraws: lotto.extraDraws || [], learned: lotto.learned || defaultLearned(), updatedAt: lottoUpdatedAt
+  };
+  writeJSON(STORAGE.lotto, rec);
   state.extraDraws = lotto.extraDraws || [];
   state.learned = lotto.learned;
+  cloudQueueSave(rec);
+}
+
+/* ---------- cloud auto-save (Firebase Firestore REST → appData/lotto_woosang) ---------- */
+var CLOUD_DOC_URL = 'https://firestore.googleapis.com/v1/projects/our-kickers-2027-c7e88/databases/(default)/documents/appData/lotto_woosang';
+var cloud = {
+  status: 'auto', ready: false, busy: false, pending: null,
+  lastSyncAt: 0, lastError: '', saveCount: 0, restoredAt: 0, restoredUpdatedAt: 0
+};
+state.cloud = cloud;
+function cloudLabel(status){
+  if(status === 'synced') return '☁️ 동기화됨';
+  if(status === 'offline') return '☁️ 오프라인';
+  return '☁️ 자동저장';
+}
+function renderCloudStatus(){
+  var el = $('cloudStatus');
+  if(!el) return;
+  el.setAttribute('data-status', cloud.status);
+  var txt = $('cloudStatusTxt');
+  if(txt) txt.textContent = cloudLabel(cloud.status);
+  el.title = cloud.status === 'synced' ? 'Firestore에 자동 저장됨'
+    : (cloud.status === 'offline' ? '클라우드 연결 실패 · 이 기기에만 저장 중' : 'Firestore 자동 저장 · 클라우드 확인 중');
+}
+function cloudSetStatus(s){
+  if(cloud.status !== s){ cloud.status = s; renderCloudStatus(); }
+}
+function cloudIntField(f){
+  if(!f) return 0;
+  if(f.integerValue != null) return Number(f.integerValue) || 0;
+  if(f.doubleValue != null) return Number(f.doubleValue) || 0;
+  return 0;
+}
+function buildLottoRecord(ts){
+  return {
+    round: lotto.round, games: lotto.games, history: lotto.history, pinned: lotto.pinned, excluded: lotto.excluded,
+    extraDraws: lotto.extraDraws || [], learned: lotto.learned || defaultLearned(), updatedAt: ts
+  };
+}
+function cloudQueueSave(rec){
+  cloud.pending = JSON.stringify(rec);
+  if(!cloud.ready){ cloudSetStatus('auto'); return; }
+  cloudFlush();
+}
+function cloudFlush(){
+  if(cloud.busy || !cloud.ready || cloud.pending == null) return;
+  var payload = cloud.pending; cloud.pending = null; cloud.busy = true;
+  var ts = 0;
+  try { ts = Number(JSON.parse(payload).updatedAt) || 0; } catch(e){}
+  cloudSetStatus('auto');
+  fetch(CLOUD_DOC_URL + '?updateMask.fieldPaths=payload&updateMask.fieldPaths=updatedAt', {
+    method: 'PATCH',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({fields: {
+      payload: {stringValue: payload},
+      updatedAt: {integerValue: String(Math.round(ts))}
+    }})
+  }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(function(){
+    cloud.busy = false;
+    cloud.lastSyncAt = Date.now();
+    cloud.lastError = '';
+    cloud.saveCount = (cloud.saveCount || 0) + 1;
+    if(cloud.pending != null) cloudFlush();
+    else cloudSetStatus('synced');
+  }).catch(function(err){
+    cloud.busy = false;
+    cloud.lastError = String((err && err.message) || err || 'network error');
+    if(cloud.pending == null) cloud.pending = payload;
+    cloudSetStatus('offline');
+  });
+}
+function applyCloudRecord(rec){
+  writeJSON(STORAGE.lotto, rec);
+  loadLotto();
+  recomputeStats();
+  renderLotto();
+}
+function initCloud(){
+  renderCloudStatus();
+  fetch(CLOUD_DOC_URL, {headers: {'Accept': 'application/json'}, cache: 'no-store'})
+    .then(function(r){
+      if(r.status === 404) return null;
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(doc){
+      cloud.ready = true;
+      var fields = doc && doc.fields, cloudRec = null, cloudTs = 0;
+      if(fields){
+        cloudTs = cloudIntField(fields.updatedAt);
+        var raw = fields.payload && typeof fields.payload.stringValue === 'string' ? fields.payload.stringValue : null;
+        if(raw){ try { var p = JSON.parse(raw); if(p && typeof p === 'object') cloudRec = p; } catch(e){} }
+      }
+      if(cloudRec && !cloudTs) cloudTs = Number(cloudRec.updatedAt) || 0;
+      if(cloudRec && cloudTs) cloudRec.updatedAt = cloudTs;
+      var localSaved = readJSON(STORAGE.lotto, null);
+      var hasLocal = !!(localSaved && typeof localSaved === 'object');
+      var localTs = hasLocal ? (Number(localSaved.updatedAt) || 0) : 0;
+      if(cloudRec && (!hasLocal || cloudTs > localTs)){
+        applyCloudRecord(cloudRec);
+        lottoUpdatedAt = cloudTs || Number(cloudRec.updatedAt) || Date.now();
+        cloud.pending = null;
+        cloud.restoredAt = Date.now();
+        cloud.restoredUpdatedAt = lottoUpdatedAt;
+        cloud.lastSyncAt = Date.now();
+        cloud.lastError = '';
+        cloudSetStatus('synced');
+        return;
+      }
+      var meaningful = hasLocal && (
+        (Array.isArray(localSaved.games) && localSaved.games.length > 0) ||
+        (Array.isArray(localSaved.history) && localSaved.history.length > 0) ||
+        (localSaved.learned && Number(localSaved.learned.count) > 0) ||
+        (Array.isArray(localSaved.extraDraws) && localSaved.extraDraws.length > 0) ||
+        (Array.isArray(localSaved.pinned) && localSaved.pinned.length > 0) ||
+        (Array.isArray(localSaved.excluded) && localSaved.excluded.length > 0)
+      );
+      if(hasLocal && (!cloudRec ? meaningful : localTs > cloudTs)){
+        var rec = buildLottoRecord(localTs || lottoUpdatedAt || Date.now());
+        if(cloudRec && rec.updatedAt <= cloudTs) rec.updatedAt = cloudTs + 1;
+        lottoUpdatedAt = rec.updatedAt;
+        writeJSON(STORAGE.lotto, rec);
+        cloud.pending = JSON.stringify(rec);
+        cloudFlush();
+        return;
+      }
+      if(cloudRec){
+        cloud.lastSyncAt = Date.now(); cloud.lastError = '';
+        cloudSetStatus('synced');
+      } else {
+        cloudSetStatus('auto');
+      }
+      if(cloud.pending != null) cloudFlush();
+    })
+    .catch(function(err){
+      cloud.ready = true;
+      cloud.lastError = String((err && err.message) || err || 'network error');
+      cloudSetStatus('offline');
+      if(cloud.pending != null) cloudFlush();
+    });
 }
 function coerceSetId(v){
   if(typeof v === 'number' && isFinite(v)) return String(Math.floor(v));
@@ -2368,8 +2527,10 @@ function groupSavedGames(list){
 function loadLotto(){
   var up = upcomingDraw();
   lotto = {round: up.round, games: [], history: [], pinned: [], excluded: [], optOpen: false, extraDraws: [], learned: defaultLearned()};
+  lottoUpdatedAt = 0;
   var saved = readJSON(STORAGE.lotto, null);
   if(saved && typeof saved === 'object'){
+    lottoUpdatedAt = Number(saved.updatedAt) || 0;
     var savedGames = Array.isArray(saved.games) ? groupSavedGames(saved.games.filter(function(g){
       return g && Array.isArray(g.n) && g.n.length === 6 && g.n.every(function(n){ return Number.isInteger(n) && n >= 1 && n <= 45; }) && typeof g.strategy === 'string';
     }).map(function(g){ return {n: g.n.slice().sort(function(a, b){ return a - b; }), strategy: g.strategy, setId: coerceSetId(g.setId)}; })) : [];
@@ -3217,6 +3378,7 @@ tabbar.addEventListener('click', function(e){
   setTab(b.getAttribute('data-tab'));
 });
 rcGenerate.addEventListener('click', onGenerateClick);
+if(refreshBtn) refreshBtn.addEventListener('click', hardRefresh);
 rcCheck.addEventListener('click', onCheckClick);
 if(rcLearnReset) rcLearnReset.addEventListener('click', function(){
   resetLearned();
@@ -3296,6 +3458,7 @@ function init(){
   initStats();
   buildNumGrids();
   renderLotto();
+  initCloud();
   state.tab = 'route';
   app.dataset.tab = 'route';
   originInput.value = ''; destInput.value = '';
