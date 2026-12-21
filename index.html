@@ -119,13 +119,21 @@ svg{display:block}
 
 /* ---------- route meta ---------- */
 .meta{display:flex;align-items:center;gap:6px;min-height:20px;margin:12px 18px 0;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
-.meta[hidden],.controls[hidden]{display:none}
+.meta[hidden],.controls[hidden],.route-chips[hidden]{display:none}
 .meta b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}
 .meta .sep{color:#3d4f49}
 .meta .lucky-star{color:var(--gold);font-size:10px}
 .meta [hidden]{display:none}
 .meta .mode{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--dim);white-space:nowrap}
 .meta .mode.fallback{color:#b7c9c1}
+
+/* ---------- alternative route chips (2개 이상일 때만) ---------- */
+.route-chips{display:flex;gap:6px;margin:8px 16px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.route-chips::-webkit-scrollbar{display:none}
+.route-chip{flex:none;height:32px;padding:0 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.route-chip:active{background:rgba(16,185,129,.16)}
+.route-chip.on{background:var(--emerald);border-color:transparent;color:#04150f;font-weight:800;box-shadow:0 5px 16px rgba(16,185,129,.24)}
+.route-chip.on:active{background:#0ea472}
 
 /* ---------- controls ---------- */
 .controls{display:flex;align-items:center;gap:8px;margin:10px 16px 0}
@@ -618,6 +626,8 @@ svg{display:block}
     <span class="mode" id="metaMode">실제 도로 경로</span>
   </div>
 
+  <div class="route-chips" id="routeChips" hidden role="group" aria-label="대안 경로 선택"></div>
+
   <div class="controls" id="controls" hidden>
     <div class="corridor" id="corridorChips" role="group" aria-label="경로 이탈 범위">
       <button type="button" class="cor-chip" data-corridor="500">500m 이내</button>
@@ -761,7 +771,7 @@ svg{display:block}
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="foot" id="foot"><span id="footText">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1255회</span><span class="foot-tools"><span class="ver-tag" id="appVer">v1.9</span><button type="button" class="refresh-btn" id="refreshBtn" aria-label="캐시를 건너뛰고 최신 버전으로 새로고침">↻ 새로고침</button></span></footer>
+  <footer class="foot" id="foot"><span id="footText">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1255회</span><span class="foot-tools"><span class="ver-tag" id="appVer">v2.0</span><button type="button" class="refresh-btn" id="refreshBtn" aria-label="캐시를 건너뛰고 최신 버전으로 새로고침">↻ 새로고침</button></span></footer>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="tab-btn on" data-tab="route" role="tab" aria-selected="true">
@@ -797,7 +807,7 @@ var NOMINATIM = 'https://nominatim.openstreetmap.org';
 var PHOTON = 'https://photon.komoot.io/api/';
 var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 var APP_URL = 'https://woosang2026.github.io/lotto-route/';
-var APP_VERSION = 'v1.9';
+var APP_VERSION = 'v2.0';
 var SAMPLE_PRESETS = [
   {o:'모란역', d:'잠실역'},
   {o:'분당', d:'잠실'},
@@ -815,6 +825,7 @@ var plannerForm = $('plannerForm'), originInput = $('originInput'), destInput = 
 var gpsBtn = $('gpsBtn'), swapBtn = $('swapBtn'), presetsEl = $('presets'), searchBtn = $('searchBtn');
 var suggestPanel = $('suggestPanel');
 var routeMeta = $('routeMeta'), metaDist = $('metaDist'), metaTime = $('metaTime'), metaLucky = $('metaLucky'), metaMode = $('metaMode');
+var routeChips = $('routeChips');
 var controls = $('controls'), corridorChips = $('corridorChips'), viewToggle = $('viewToggle');
 var loadingState = $('loadingState');
 var mapView = $('mapView'), listView = $('listView');
@@ -828,6 +839,7 @@ var state = {
   stores: [], meta: null,
   origin: null, dest: null,
   route: null, routeKey: null,
+  routes: [], routeIdx: 0, routeCandidates: [],
   candidates: [], results: [],
   corridor: 1000, sort: 'lucky', view: 'map',
   busy: false, hasRoute: false,
@@ -1191,18 +1203,27 @@ function reverseGeocode(lat, lng){
 }
 
 /* ================= route ================= */
+function parseOsrmRoute(rt){
+  var coords = (rt && rt.geometry && rt.geometry.coordinates || []).map(function(c){ return [c[1], c[0]]; });
+  if(coords.length < 2) return null;
+  return {coords: coords, distance: rt.distance, duration: rt.duration, mode: 'osrm'};
+}
+// OSRM 대안 경로 최대 3개 조회(alternatives=3) → {routes:[기본, 대안...], mode}. 실패 시 대권 직선 1개 폴백.
 function getDrivingRoute(o, d){
   var key = [o.lat.toFixed(4), o.lng.toFixed(4), d.lat.toFixed(4), d.lng.toFixed(4)].join(',');
   if(routeCache[key]) return Promise.resolve(routeCache[key]);
-  var url = OSRM + o.lng + ',' + o.lat + ';' + d.lng + ',' + d.lat + '?overview=full&geometries=geojson&alternatives=false&steps=false';
+  var url = OSRM + o.lng + ',' + o.lat + ';' + d.lng + ',' + d.lat + '?overview=full&geometries=geojson&alternatives=3&steps=false';
   return fetchJSON(url, 9000).then(function(data){
-    if(data && data.code === 'Ok' && data.routes && data.routes[0]){
-      var rt = data.routes[0];
-      var coords = (rt.geometry && rt.geometry.coordinates || []).map(function(c){ return [c[1], c[0]]; });
-      if(coords.length >= 2){
-        var route = {coords: coords, distance: rt.distance, duration: rt.duration, mode: 'osrm'};
-        routeCache[key] = route;
-        return route;
+    if(data && data.code === 'Ok' && data.routes && data.routes.length){
+      var routes = [];
+      data.routes.slice(0, 3).forEach(function(rt){
+        var route = parseOsrmRoute(rt);
+        if(route) routes.push(route);
+      });
+      if(routes.length){
+        var set = {routes: routes, mode: 'osrm'};
+        routeCache[key] = set;
+        return set;
       }
     }
     throw new Error('OSRM no route');
@@ -1211,14 +1232,15 @@ function getDrivingRoute(o, d){
     var dist = 0;
     for(var i = 1; i < coords.length; i++) dist += haversine(coords[i - 1], coords[i]);
     var route = {coords: coords, distance: dist, duration: null, mode: 'line'};
-    routeCache[key] = route;
-    return route;
+    var set = {routes: [route], mode: 'line'};
+    routeCache[key] = set;
+    return set;
   });
 }
 
 /* ================= candidate stores ================= */
-function computeCandidates(){
-  var coords = state.route.coords, n = coords.length;
+function candidatesFor(coords){
+  var n = coords.length;
   var cum = new Array(n); cum[0] = 0;
   var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
   for(var i = 0; i < n; i++){
@@ -1259,7 +1281,12 @@ function computeCandidates(){
     var off = Math.sqrt(best);
     if(off <= 2000) out.push({store: st, off: off, along: bestAlong});
   }
-  state.candidates = out;
+  return out;
+}
+function computeCandidates(){
+  var routes = (state.routes && state.routes.length) ? state.routes : (state.route ? [state.route] : []);
+  state.routeCandidates = routes.map(function(r){ return candidatesFor(r.coords); });
+  state.candidates = state.routeCandidates[state.routeIdx || 0] || [];
 }
 function sortResults(list, mode){
   var arr = list.slice();
@@ -1633,12 +1660,15 @@ function runFromInputs(opts){
   }).then(function(){ setBusy(false); });
 }
 function computeRoute(o, d){
-  return getDrivingRoute(o, d).then(function(route){
+  return getDrivingRoute(o, d).then(function(res){
     if(state.pick) cancelMapPick();
     if(pickLayer) pickLayer.clearLayers();
+    var routes = (res && res.routes && res.routes.length) ? res.routes : [res];   // 단일 경로 폴백/구형 반환값 호환
     state.origin = o; state.dest = d;
-    state.route = route;
-    state.routeKey = [o.lat.toFixed(5), o.lng.toFixed(5), d.lat.toFixed(5), d.lng.toFixed(5), route.mode, route.coords.length].join('|');
+    state.routes = routes;
+    state.routeIdx = 0;
+    state.route = routes[0];
+    state.routeKey = [o.lat.toFixed(5), o.lng.toFixed(5), d.lat.toFixed(5), d.lng.toFixed(5), state.route.mode, routes.length, state.route.coords.length].join('|');
     state.hasRoute = true;
     state.stage = 'route';
     state.edited = {origin: false, dest: false};
@@ -1648,6 +1678,16 @@ function computeRoute(o, d){
     renderAll();
     try { window.scrollTo(0, 0); } catch(e){}
   });
+}
+// 대안 경로 칩/지도 선 탭 → 즉시 해당 경로 기준으로 요약·목록·핀·1픽 전환
+function selectRoute(idx){
+  var routes = state.routes || [];
+  if(idx < 0 || idx >= routes.length || idx === state.routeIdx) return;
+  state.routeIdx = idx;
+  state.route = routes[idx];
+  state.candidates = state.routeCandidates[idx] || [];
+  applyFilter();
+  renderAll();
 }
 function useGPS(){
   if(!navigator.geolocation){ toast('이 브라우저에서는 위치 기능을 쓸 수 없어요.'); return; }
@@ -1744,6 +1784,27 @@ function renderMeta(){
     b.classList.toggle('on', Number(b.getAttribute('data-corridor')) === state.corridor);
   });
 }
+// 경로가 2개 이상일 때만 1줄 가로 스크롤 경로 선택 칩 (각 경로별 현재 반경 내 판매점 수 포함)
+function renderRouteChips(){
+  if(!routeChips) return;
+  var routes = state.routes || [];
+  if(!state.hasRoute || routes.length < 2){
+    routeChips.hidden = true;
+    routeChips.innerHTML = '';
+    return;
+  }
+  var html = '';
+  routes.forEach(function(r, i){
+    var cands = state.routeCandidates[i] || [], cnt = 0;
+    for(var j = 0; j < cands.length; j++){ if(cands[j].off <= state.corridor) cnt++; }
+    var tm = r.duration == null ? '–' : fmtClock(r.duration);
+    var on = i === state.routeIdx;
+    html += '<button type="button" class="route-chip' + (on ? ' on' : '') + '" data-route-idx="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '경로 ' + (i + 1) + ' · ' + (r.distance / 1000).toFixed(1) + 'km · ' + tm + ' (' + cnt + '곳)</button>';
+  });
+  routeChips.innerHTML = html;
+  routeChips.hidden = false;
+}
 function renderViews(){
   var route = state.hasRoute;
   var idle = !route && state.stage === 'idle';
@@ -1757,6 +1818,7 @@ function renderViews(){
   if(!route){
     topPick.hidden = true; linkAll.hidden = true; mapEmpty.hidden = true;
     routeMeta.hidden = true; controls.hidden = true;
+    if(routeChips){ routeChips.hidden = true; routeChips.innerHTML = ''; }
   }
   if(route){
     Array.prototype.forEach.call(viewToggle.querySelectorAll('.seg-btn'), function(b){
@@ -1865,9 +1927,24 @@ function renderMap(){
   if(!map || !state.route) return;
   if(idleStack){ map.removeLayer(idleStack); idleStack = null; }
   routeLayer.clearLayers(); storeLayer.clearLayers();
+  var routes = (state.routes && state.routes.length) ? state.routes : [state.route];
+  var sel = state.routeIdx || 0;
+  // 나머지 대안 경로: 은은한 반투명 점선으로 먼저(아래에) 그리고, 탭하면 그 경로로 전환
+  routes.forEach(function(r, i){
+    if(i === sel) return;
+    var all = r.coords.map(function(c){ return [c[0], c[1]]; });
+    var hit = L.polyline(all, {color: '#10b981', weight: 18, opacity: 0.001, lineJoin: 'round', lineCap: 'round', interactive: true, className: 'route-hit'});
+    hit.on('click', function(e){
+      if(e && e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
+      selectRoute(i);
+    });
+    hit.addTo(routeLayer);
+    L.polyline(all, {color: '#34d399', weight: 3, opacity: .45, dashArray: '5 7', lineJoin: 'round', lineCap: 'round', interactive: false, className: 'route-alt'}).addTo(routeLayer);
+  });
+  // 선택된 경로: 선명한 에메랄드 실선으로 맨 위에
   var ll = state.route.coords.map(function(c){ return [c[0], c[1]]; });
-  L.polyline(ll, {color: '#06100d', weight: 10, opacity: .9, lineJoin: 'round', lineCap: 'round'}).addTo(routeLayer);
-  L.polyline(ll, {color: '#10b981', weight: 5, opacity: 1, lineJoin: 'round', lineCap: 'round'}).addTo(routeLayer);
+  L.polyline(ll, {color: '#06100d', weight: 10, opacity: .9, lineJoin: 'round', lineCap: 'round', interactive: false}).addTo(routeLayer);
+  L.polyline(ll, {color: '#10b981', weight: 5, opacity: 1, lineJoin: 'round', lineCap: 'round', interactive: false, className: 'route-sel'}).addTo(routeLayer);
   L.marker(ll[0], {icon: endIcon('origin'), interactive: false, zIndexOffset: 900}).addTo(storeLayer);
   L.marker(ll[ll.length - 1], {icon: endIcon('dest'), interactive: false, zIndexOffset: 900}).addTo(storeLayer);
   selectPins().forEach(function(p){
@@ -1898,8 +1975,11 @@ function ensureMapFit(force){
   if(!map || !state.route || mapView.hidden) return;
   map.invalidateSize();
   if(force || state.lastFitKey !== state.routeKey){
-    var ll = state.route.coords.map(function(c){ return [c[0], c[1]]; });
-    map.fitBounds(L.latLngBounds(ll), {padding: [30, 30]});
+    // 대안 경로까지 모두 보이도록 전체 경로 범위로 맞춤
+    var routes = (state.routes && state.routes.length) ? state.routes : [state.route];
+    var pts = [];
+    routes.forEach(function(r){ r.coords.forEach(function(c){ pts.push([c[0], c[1]]); }); });
+    map.fitBounds(L.latLngBounds(pts), {padding: [30, 30]});
     state.lastFitKey = state.routeKey;
     setMapMovable(false);
   }
@@ -1925,6 +2005,7 @@ function renderAll(){
   renderPlannerCompact();
   renderMapLegend();
   renderMeta();
+  renderRouteChips();
   renderViews();
   renderMap();
   renderTopPick();
@@ -2019,6 +2100,13 @@ corridorChips.addEventListener('click', function(e){
   applyFilter();
   renderAll();
 });
+if(routeChips){
+  routeChips.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.route-chip') : null;
+    if(!b) return;
+    selectRoute(Number(b.getAttribute('data-route-idx')));
+  });
+}
 viewToggle.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.seg-btn') : null;
   if(!b) return;
