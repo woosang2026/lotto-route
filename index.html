@@ -106,6 +106,16 @@ svg{display:block}
 .suggest-item b{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 .suggest-item span{max-width:100%;font-size:11.5px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .suggest-empty{padding:12px 10px;font-size:12.5px;color:var(--muted)}
+.suggest-empty p{margin:0}
+.se-title{font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.se-tip{margin-top:4px!important;font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.se-tip b{color:#b9eedc;font-weight:700}
+.se-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}
+.se-lbl{font-size:11px;font-weight:700;color:var(--dim);letter-spacing:-.01em}
+.se-chip{height:28px;padding:0 10px;border-radius:999px;background:var(--emerald-soft);border:1px solid rgba(16,185,129,.32);font-size:11.5px;font-weight:700;color:#8ce8c7;letter-spacing:-.01em;white-space:nowrap}
+.se-chip:active{background:rgba(16,185,129,.22)}
+.se-map{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:9px;height:34px;padding:0 13px;border-radius:10px;background:var(--surface-2);border:1px solid rgba(16,185,129,.34);font-size:12px;font-weight:700;color:var(--text-2);letter-spacing:-.01em}
+.se-map:active{background:rgba(16,185,129,.16)}
 
 /* ---------- route meta ---------- */
 .meta{display:flex;align-items:center;gap:6px;min-height:20px;margin:12px 18px 0;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
@@ -146,6 +156,12 @@ svg{display:block}
 .map-zoom button{width:32px;height:32px;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;color:#d7e8e1}
 .map-zoom button+button{border-top:1px solid rgba(255,255,255,.1)}
 .map-zoom button:active{background:rgba(16,185,129,.16)}
+.map-pick{position:absolute;left:10px;right:10px;bottom:10px;z-index:860;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;border-radius:12px;background:rgba(10,18,16,.94);border:1px solid rgba(16,185,129,.5);box-shadow:0 8px 20px rgba(0,0,0,.55)}
+.map-pick[hidden]{display:none}
+.map-pick-txt{flex:1;min-width:0;font-size:11.5px;font-weight:700;line-height:1.35;color:#d7e8e1;letter-spacing:-.01em;word-break:keep-all}
+.map-pick-cancel{flex:none;height:28px;padding:0 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--text-2)}
+.map-pick-cancel:active{background:rgba(16,185,129,.16)}
+.map-pick-pin{width:16px;height:16px;border-radius:50%;background:var(--emerald);border:2px solid #0a1210;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(16,185,129,.35),0 3px 9px rgba(0,0,0,.55)}
 .esri-base{filter:brightness(.55) contrast(1.12) saturate(.7)}
 .esri-ref{filter:brightness(.85) contrast(1.2) saturate(.8)}
 .leaflet-control-attribution{background:rgba(10,18,16,.74)!important;color:#7d938b!important;font-size:9px!important;line-height:1.5!important;padding:1px 6px!important;border-radius:8px 0 0 0}
@@ -648,6 +664,10 @@ svg{display:block}
           <button type="button" id="mapZoomOut" aria-label="지도 축소">−</button>
         </div>
       </div>
+      <div class="map-pick" id="mapPick" hidden>
+        <span class="map-pick-txt" id="mapPickTxt">지도를 움직여 원하는 위치를 탭하세요</span>
+        <button type="button" class="map-pick-cancel" id="mapPickCancel">취소</button>
+      </div>
     </div>
     <div class="map-empty" id="mapEmpty" hidden></div>
     <div class="top-pick" id="topPick" hidden></div>
@@ -741,7 +761,7 @@ svg{display:block}
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="foot" id="foot"><span id="footText">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1255회</span><span class="foot-tools"><span class="ver-tag" id="appVer">v1.8</span><button type="button" class="refresh-btn" id="refreshBtn" aria-label="캐시를 건너뛰고 최신 버전으로 새로고침">↻ 새로고침</button></span></footer>
+  <footer class="foot" id="foot"><span id="footText">동행복권 공개 데이터 기준 · 판매점 <span id="footCount">9,039</span>곳 · 추첨결과 제1~1255회</span><span class="foot-tools"><span class="ver-tag" id="appVer">v1.9</span><button type="button" class="refresh-btn" id="refreshBtn" aria-label="캐시를 건너뛰고 최신 버전으로 새로고침">↻ 새로고침</button></span></footer>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="tab-btn on" data-tab="route" role="tab" aria-selected="true">
@@ -777,7 +797,7 @@ var NOMINATIM = 'https://nominatim.openstreetmap.org';
 var PHOTON = 'https://photon.komoot.io/api/';
 var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 var APP_URL = 'https://woosang2026.github.io/lotto-route/';
-var APP_VERSION = 'v1.8';
+var APP_VERSION = 'v1.9';
 var SAMPLE_PRESETS = [
   {o:'모란역', d:'잠실역'},
   {o:'분당', d:'잠실'},
@@ -815,12 +835,14 @@ var state = {
   storesReady: false,
   edited: {origin: false, dest: false},
   lastFitKey: null,
-  mapMovable: false
+  mapMovable: false,
+  pick: null
 };
 window.__lotto = state;
 
-var map = null, routeLayer = null, storeLayer = null, idleStack = null;
+var map = null, routeLayer = null, storeLayer = null, idleStack = null, pickLayer = null;
 var mapWrapEl = $('mapWrap'), mapMoveToggle = $('mapMoveToggle'), mapZoomEl = $('mapZoom'), mapZoomIn = $('mapZoomIn'), mapZoomOut = $('mapZoomOut');
+var mapPickEl = $('mapPick'), mapPickTxt = $('mapPickTxt'), mapPickCancel = $('mapPickCancel');
 var routeCache = {};
 var suggestItems = [], activeField = null, suggestTimer = null, suggestSeq = 0;
 var toastTimer = null;
@@ -951,10 +973,58 @@ function loadStores(){
 }
 
 /* ================= geocoding ================= */
+var ARCGIS = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer';
+var GEO_SUFFIX_RE = /(아파트\s*단지|아파트|오피스텔|단지|빌라|맨션|APT\.?|Apartment)\s*$/i;
 function simplifyQuery(q){
-  return q.replace(/\(.*?\)/g, ' ').replace(/\s*\d+\s*번\s*출구.*$/, '').replace(/\s+/g, ' ').trim();
+  var s = String(q || '').replace(/\(.*?\)/g, ' ').replace(/\s*\d+\s*번\s*출구.*$/, '').replace(/\s+/g, ' ').trim();
+  var t = s.replace(GEO_SUFFIX_RE, '').replace(/\s+/g, ' ').trim();   // '해운대 래미안아파트' → '해운대 래미안'
+  return t || s;
 }
 function isKoreaLatLng(lat, lng){ return isFinite(lat) && isFinite(lng) && lat >= 33 && lat <= 38.8 && lng >= 124.3 && lng <= 131.1; }
+function geoText(s){
+  return String(s == null ? '' : s).replace(/\(.*?\)/g, ' ').toLowerCase().replace(/[\s·,.\-–]+/g, '');
+}
+/* 검색어 변형: 접미 제거 → 원문 → 단어 순서 뒤집기('해운대 래미안' ↔ '래미안 해운대') → 공백 제거 */
+function queryVariants(q){
+  var original = String(q || '').replace(/\s+/g, ' ').trim();
+  var base = simplifyQuery(original);
+  var list = [];
+  function add(s){
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    if(s.length < 2) return;
+    var k = s.toLowerCase();
+    for(var i = 0; i < list.length; i++){ if(list[i].toLowerCase() === k) return; }
+    if(list.length < 4) list.push(s);
+  }
+  add(base);
+  add(original);
+  [base, original].forEach(function(s){
+    var toks = s.split(' ').filter(Boolean);
+    if(toks.length >= 2 && toks.length <= 4) add(toks.slice().reverse().join(' '));
+  });
+  add(base.replace(/\s+/g, ''));
+  return list;
+}
+/* 검색어와 결과 이름의 일치도 점수: 이름이 검색어와 같을수록, 검색어 토큰을 모두 담을수록 높다 */
+function geoScore(item, q){
+  var base = simplifyQuery(q);
+  var qC = geoText(base), qC0 = geoText(q);
+  var toks = base.split(' ').filter(Boolean);
+  var nameC = geoText(item.name), subC = geoText(item.sub || '');
+  if(!nameC) return 0;
+  if(nameC === qC || nameC === qC0) return 100;
+  if(qC.length >= 2 && nameC.indexOf(qC) >= 0) return 88;
+  var hitName = 0, hitHay = 0;
+  toks.forEach(function(t){
+    if(nameC.indexOf(t) >= 0) hitName++;
+    if((nameC + subC).indexOf(t) >= 0) hitHay++;
+  });
+  if(toks.length && hitName === toks.length) return 80;
+  if(toks.length && hitHay === toks.length) return 70;
+  if(nameC.length >= 2 && qC.indexOf(nameC) >= 0) return 65;
+  if(hitHay > 0) return 20 + Math.round(35 * hitHay / Math.max(1, toks.length));
+  return 5;
+}
 function cleanSubParts(parts){
   return parts.map(function(s){ return s.trim(); })
     .filter(function(p){ return p && p !== '대한민국' && !/^\d{5}$/.test(p) && !/^대한민국$/.test(p); })
@@ -985,6 +1055,90 @@ function photonSearch(q){
     }).filter(function(r){ return isKoreaLatLng(r.lat, r.lng); });
   });
 }
+/* ArcGIS World Geocoding (한국 주소·건물·아파트·상호): 키 없이 CORS로 호출. suggest → findAddressCandidates(magicKey) */
+function arcgisSuggest(q){
+  var url = ARCGIS + '/suggest?f=json&countryCode=KOR&maxSuggestions=6&text=' + encodeURIComponent(q);
+  return fetchJSON(url, 6000).then(function(d){ return (d && d.suggestions) || []; }).catch(function(){ return []; });
+}
+function arcgisCandidate(sug){
+  var url = ARCGIS + '/findAddressCandidates?f=json&countryCode=KOR&maxLocations=1&outFields=*&SingleLine=' + encodeURIComponent(sug.text) + '&magicKey=' + encodeURIComponent(sug.magicKey);
+  return fetchJSON(url, 6000).then(function(d){
+    var c = d && d.candidates && d.candidates[0];
+    if(!c || !c.location) return null;
+    var a = c.attributes || {};
+    var sc = Number(c.score || a.Score || 0);
+    if(sc && sc < 95) return null;
+    var lat = parseFloat(c.location.y), lng = parseFloat(c.location.x);
+    if(!isKoreaLatLng(lat, lng)) return null;
+    var rawName = String(a.ShortLabel || a.PlaceName || c.address || sug.text || '').trim();
+    if(!rawName) return null;
+    var base = rawName.replace(/\s*\d+\s*동(\s*\d+\s*호)?\s*$/, '').trim() || rawName;   // '래미안해운대아파트 101동' → '래미안해운대아파트'
+    var sub = a.Place_addr || [a.Region, a.City, a.Nbrhd].filter(Boolean).join(' ');
+    return {name: base, sub: String(sub || '').replace(/\s+/g, ' ').trim(), lat: lat, lng: lng, source: 'arcgis',
+            type: String(a.Type || ''), addrType: String(a.Addr_type || ''), score: sc};
+  }).catch(function(){ return null; });
+}
+function arcgisSearch(q){
+  return arcgisSuggest(q).then(function(sugs){
+    var picks = [], seen = {};
+    for(var i = 0; i < sugs.length && picks.length < 2; i++){
+      var s = sugs[i];
+      if(!s || !s.magicKey || !s.text) continue;
+      var k = String(s.text).replace(/\s*\d+\s*동(\s*\d+\s*호)?\s*$/, '').replace(/[\s,]+/g, '');
+      if(seen[k]) continue;
+      seen[k] = 1; picks.push(s);
+    }
+    if(!picks.length) return [];
+    return Promise.all(picks.map(arcgisCandidate)).then(function(arr){
+      var toks = simplifyQuery(q).split(' ').filter(Boolean);
+      var out = [], byKey = {};
+      arr.forEach(function(it){
+        if(!it) return;
+        var nameC = geoText(it.name);
+        // 시·군·구 같은 지역 후보는 검색어 토큰을 모두 담고 있을 때만 (예: '해운대 래미안'을 '해운대'만으로 대충 맞추지 않음)
+        if(it.addrType === 'Locality' && !toks.every(function(t){ return nameC.indexOf(t) >= 0; })) return;
+        var key = geoText(it.name);
+        var prev = byKey[key];
+        if(prev){
+          // 같은 단지의 다른 동 후보는 도로명 주소를 가진 쪽을 남긴다
+          if(/[로길]\s?\d/.test(it.sub) && !/[로길]\s?\d/.test(prev.sub)){ prev.sub = it.sub; prev.lat = it.lat; prev.lng = it.lng; prev.type = it.type; }
+          return;
+        }
+        byKey[key] = it; out.push(it);
+      });
+      return out;
+    });
+  }).catch(function(){ return []; });
+}
+function firstNonEmpty(fn, list){
+  if(!list || !list.length) return Promise.resolve([]);
+  return Promise.resolve().then(function(){ return fn(list[0]); }).catch(function(){ return []; }).then(function(r){
+    return (r && r.length) ? r : firstNonEmpty(fn, list.slice(1));
+  });
+}
+/* 세 소스 결과 합치기: 이름 일치도 점수 + 소스 보정(Nominatim > Photon > ArcGIS) 순으로 정렬, 같은 이름·같은 곳은 하나만 */
+function mergeGeo(q, lists){
+  var bonuses = {nominatim: 8, photon: 5, arcgis: 1};
+  var all = [];
+  lists.forEach(function(list){
+    (list || []).forEach(function(item){
+      var match = geoScore(item, q);
+      if(match < 20) return;   // 검색어와 전혀 상관없는 결과는 버린다
+      all.push({item: item, sc: match + (bonuses[item.source] || 0), ord: all.length});
+    });
+  });
+  all.sort(function(a, b){ return (b.sc - a.sc) || (a.ord - b.ord); });
+  var res = [];
+  for(var i = 0; i < all.length && res.length < 5; i++){
+    var it = all[i].item, dup = false;
+    for(var j = 0; j < res.length; j++){
+      if(geoText(res[j].name) === geoText(it.name) && haversine([res[j].lat, res[j].lng], [it.lat, it.lng]) < 400){ dup = true; break; }
+    }
+    if(dup) continue;
+    res.push({name: it.name, sub: it.sub || '', lat: it.lat, lng: it.lng, source: it.source});
+  }
+  return res;
+}
 function readGeoCache(){ return readJSON(STORAGE.geo, {}); }
 function saveGeoCache(key, res){
   var c = readGeoCache();
@@ -1001,23 +1155,30 @@ function geocode(raw){
   if(!q) return Promise.resolve([]);
   var key = q.toLowerCase();
   var cache = readGeoCache();
-  if(cache[key] && Date.now() - cache[key].t < 7 * 864e5) return Promise.resolve(cache[key].res || []);
-  var simplified = simplifyQuery(q);
+  if(cache[key]){
+    var cached = cache[key].res || [];
+    var ttl = cached.length ? 7 * 864e5 : 5 * 60e3;   // 빈 결과는 5분만 (곧 추가된 장소를 다시 찾을 수 있게)
+    if(Date.now() - cache[key].t < ttl) return Promise.resolve(cached);
+  }
+  var variants = queryVariants(q);
+  var first = variants[0] || q;
   function finish(res){
-    if(res && res.length) saveGeoCache(key, res);
+    saveGeoCache(key, res || []);
     return res || [];
   }
-  return nomSearch(q).catch(function(){ return []; }).then(function(res){
-    if(res.length) return res;
-    if(simplified && simplified !== q) return nomSearch(simplified).catch(function(){ return []; });
-    return [];
-  }).then(function(res){
-    if(res.length) return res;
-    return photonSearch(q).catch(function(){ return []; });
-  }).then(function(res){
-    if(res.length) return res;
-    if(simplified && simplified !== q) return photonSearch(simplified).catch(function(){ return []; });
-    return [];
+  // 1단계: 접미를 뗀 검색어로 세 소스를 동시에 조회 (ArcGIS는 빈 결과면 나머지 변형까지 순서대로)
+  var nomP = nomSearch(first).catch(function(){ return []; });
+  var phoP = photonSearch(first).catch(function(){ return []; });
+  var arcP = firstNonEmpty(arcgisSearch, variants);
+  return Promise.all([nomP, phoP, arcP]).then(function(parts){
+    var merged = mergeGeo(q, parts);
+    if(merged.length || variants.length < 2) return merged;
+    // 2단계: 첫 검색어로 아무것도 못 찾았을 때만 원문·단어 순서 뒤집기 검색어로 재시도
+    var rest = variants.slice(1, 3);
+    return Promise.all([
+      firstNonEmpty(nomSearch, rest),
+      firstNonEmpty(photonSearch, rest)
+    ]).then(function(r2){ return mergeGeo(q, [r2[0], r2[1], []]); });
   }).then(finish);
 }
 function reverseGeocode(lat, lng){
@@ -1223,7 +1384,21 @@ function renderSuggest(field, res, q){
   activeField = field;
   if(!res.length){
     suggestItems = [];
-    suggestPanel.innerHTML = '<div class="suggest-empty">‘' + esc(q) + '’ 검색 결과가 없어요</div>';
+    // 실패해도 막히지 않게: 다른 검색어 변형 칩 + '지역명+건물명' 힌트 + 지도에서 직접 탭하기
+    var origC = geoText(q), retries = [];
+    queryVariants(q).forEach(function(v){
+      if(geoText(v) === origC) return;
+      for(var i = 0; i < retries.length; i++){ if(geoText(retries[i]) === geoText(v)) return; }
+      if(retries.length < 2) retries.push(v);
+    });
+    suggestPanel.innerHTML = '<div class="suggest-empty">' +
+      '<p class="se-title">‘' + esc(q) + '’ 검색 결과가 없어요</p>' +
+      '<p class="se-tip">지역명과 건물명을 함께 적어 보세요. 예) <b>해운대 래미안</b></p>' +
+      (retries.length ? '<div class="se-row"><span class="se-lbl">이렇게 검색</span>' + retries.map(function(v){
+        return '<button type="button" class="se-chip suggest-retry" data-field="' + field + '" data-q="' + esc(v) + '">' + esc(v) + '</button>';
+      }).join('') + '</div>' : '') +
+      '<button type="button" class="se-map suggest-mapick" data-field="' + field + '">🗺 지도에서 직접 찾기</button>' +
+    '</div>';
   } else {
     suggestItems = res.slice(0, 5);
     suggestPanel.innerHTML = suggestItems.map(function(it, i){
@@ -1233,6 +1408,23 @@ function renderSuggest(field, res, q){
   }
   positionSuggest(field);
   suggestPanel.classList.add('open');
+}
+function retrySuggest(field, q){
+  var input = field === 'origin' ? originInput : destInput;
+  if(!q) return;
+  input.value = q;
+  if(field === 'origin') state.origin = null; else state.dest = null;
+  doSuggest(field);
+}
+var skipFocusSuggest = false;
+function showNotFound(field, q){
+  if(planner.classList.contains('compact')) setExpanded(true);
+  var input = field === 'origin' ? originInput : destInput;
+  skipFocusSuggest = true;
+  try { input.focus(); } catch(e){}
+  skipFocusSuggest = false;
+  activeField = field;
+  renderSuggest(field, [], q);
 }
 function scheduleSuggest(field, delay){
   clearTimeout(suggestTimer);
@@ -1270,6 +1462,81 @@ function chooseSuggest(field, idx){
     var other = field === 'origin' ? destInput : originInput;
     if(!other.value.trim()) other.focus();
   }
+}
+
+/* ================= 지도에서 직접 위치 탭하기 (검색이 안 될 때) ================= */
+function startMapPick(field){
+  field = field === 'dest' ? 'dest' : 'origin';
+  if(!map) return;
+  hideSuggest();
+  if(!state.hasRoute && state.stage !== 'idle') return;   // 로딩 중에는 지도가 없다
+  if(mapView.hidden){ state.view = 'map'; renderViews(); }
+  state.pick = {field: field};
+  if(pickLayer) pickLayer.clearLayers();
+  if(mapPickEl) mapPickEl.hidden = false;
+  if(mapPickTxt) mapPickTxt.textContent = (field === 'origin' ? '출발지' : '도착지') + '로 정할 위치를 지도에서 탭하세요';
+  if(mapWrapEl) mapWrapEl.classList.add('picking');
+  setMapMovable(true);
+  requestAnimationFrame(function(){
+    if(map) map.invalidateSize();
+    try { mapWrapEl.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch(e){}
+  });
+  // 검색어의 지역명(토큰 첫 낱말)으로 지도를 먼저 옮겨 준다: '해운대 래미안아파트' → '해운대'
+  var input = field === 'origin' ? originInput : destInput;
+  var q = input.value.trim();
+  if(q){
+    var toks = simplifyQuery(q).split(' ').filter(Boolean);
+    var region = toks.length > 1 ? toks[0] : simplifyQuery(q);
+    if(region && region.length >= 2){
+      geocode(region).catch(function(){ return []; }).then(function(res){
+        if(!state.pick || state.pick.field !== field) return;
+        if(res && res.length && isKoreaLatLng(res[0].lat, res[0].lng)) map.setView([res[0].lat, res[0].lng], 14, {animate: false});
+      });
+    }
+  }
+}
+function cancelMapPick(){
+  if(!state.pick) return;
+  state.pick = null;
+  if(mapPickEl) mapPickEl.hidden = true;
+  if(pickLayer) pickLayer.clearLayers();
+  if(mapWrapEl) mapWrapEl.classList.remove('picking');
+  setMapMovable(false);
+}
+function onMapPick(latlng){
+  if(!state.pick) return;
+  var field = state.pick.field;
+  var lat = latlng.lat, lng = latlng.lng;
+  if(!isKoreaLatLng(lat, lng)){ toast('지도 안에서 위치를 탭해 주세요.'); return; }
+  var input = field === 'origin' ? originInput : destInput;
+  var typed = input.value.trim();
+  state.pick = null;
+  if(mapPickEl) mapPickEl.hidden = true;
+  if(mapWrapEl) mapWrapEl.classList.remove('picking');
+  setMapMovable(false);
+  if(pickLayer){
+    pickLayer.clearLayers();
+    var ic = L.divIcon({className: '', html: '<div class="map-pick-pin"></div>', iconSize: [0, 0], iconAnchor: [0, 0]});
+    L.marker([lat, lng], {icon: ic, interactive: false, zIndexOffset: 950}).addTo(pickLayer);
+  }
+  var ep = {name: typed || '지도에서 고른 위치', sub: '지도에서 선택', lat: lat, lng: lng, fromMap: true};
+  if(field === 'origin'){ state.origin = ep; state.edited.origin = true; originInput.value = ep.name; }
+  else { state.dest = ep; state.edited.dest = true; destInput.value = ep.name; }
+  toast('지도에서 고른 위치를 ' + (field === 'origin' ? '출발지' : '도착지') + '로 정했어요.');
+  reverseGeocode(lat, lng).then(function(rev){
+    var cur = field === 'origin' ? state.origin : state.dest;
+    if(!cur || cur.fromMap !== true || cur.lat !== lat || cur.lng !== lng) return;
+    if(rev && rev.name){
+      cur.name = rev.name;
+      cur.sub = (rev.sub ? rev.sub + ' · ' : '') + '지도에서 선택';
+      (field === 'origin' ? originInput : destInput).value = rev.name;
+      if(state.hasRoute || state.stage === 'route'){
+        if(state.origin) pcOrigin.textContent = state.origin.name;
+        if(state.dest) pcDest.textContent = state.dest.name;
+      }
+    }
+  });
+  if(state.edited.origin && state.edited.dest && state.origin && state.dest) runFromInputs({saveRecent: true});
 }
 
 /* ================= endpoint resolution ================= */
@@ -1337,20 +1604,23 @@ function failStage(msg){
 function runFromInputs(opts){
   opts = opts || {};
   if(state.busy) return Promise.resolve();
+  if(state.pick) cancelMapPick();
   var oq = originInput.value.trim(), dq = destInput.value.trim();
   if(!oq || !dq){ toast('출발지와 도착지를 모두 입력해 주세요.'); return Promise.resolve(); }
   setBusy(true);
   if(!state.hasRoute) showStageLoading();
   return resolveEndpoint('origin').then(function(o){
     if(!o){
-      toast('‘' + oq + '’ 장소를 찾지 못했어요. 조금 더 구체적으로 입력해 주세요.');
+      toast('‘' + oq + '’ 장소를 찾지 못했어요. 지역명+건물명으로 검색하거나 지도에서 직접 탭해 주세요.');
       if(!state.hasRoute) failStage('장소를 찾지 못했어요. 출발지·도착지를 직접 검색해 주세요.');
+      setTimeout(function(){ showNotFound('origin', oq); }, 0);
       return null;
     }
     return resolveEndpoint('dest').then(function(d){
       if(!d){
-        toast('‘' + dq + '’ 장소를 찾지 못했어요. 조금 더 구체적으로 입력해 주세요.');
+        toast('‘' + dq + '’ 장소를 찾지 못했어요. 지역명+건물명으로 검색하거나 지도에서 직접 탭해 주세요.');
         if(!state.hasRoute) failStage('장소를 찾지 못했어요. 출발지·도착지를 직접 검색해 주세요.');
+        setTimeout(function(){ showNotFound('dest', dq); }, 0);
         return null;
       }
       return computeRoute(o, d).then(function(){
@@ -1364,6 +1634,8 @@ function runFromInputs(opts){
 }
 function computeRoute(o, d){
   return getDrivingRoute(o, d).then(function(route){
+    if(state.pick) cancelMapPick();
+    if(pickLayer) pickLayer.clearLayers();
     state.origin = o; state.dest = d;
     state.route = route;
     state.routeKey = [o.lat.toFixed(5), o.lng.toFixed(5), d.lat.toFixed(5), d.lng.toFixed(5), route.mode, route.coords.length].join('|');
@@ -1540,7 +1812,9 @@ function initMap(){
   }).addTo(map);
   routeLayer = L.layerGroup().addTo(map);
   storeLayer = L.layerGroup().addTo(map);
+  pickLayer = L.layerGroup().addTo(map);
   map.on('zoomend', syncMapZoomButtons);
+  map.on('click', function(e){ if(state.pick) onMapPick(e.latlng); });
   setMapMovable(false);
   window.__lottoMap = map;
 }
@@ -1674,6 +1948,7 @@ function bindInput(input, field){
     scheduleSuggest(field, 420);
   });
   input.addEventListener('focus', function(){
+    if(skipFocusSuggest) return;
     var cur = field === 'origin' ? state.origin : state.dest;
     var q = input.value.trim();
     if(q.length >= 2 && !(cur && cur.name === q)) scheduleSuggest(field, 0);
@@ -1694,16 +1969,31 @@ bindInput(destInput, 'dest');
 
 suggestPanel.addEventListener('pointerdown', function(e){
   var b = e.target.closest ? e.target.closest('.suggest-item') : null;
-  if(!b) return;
-  e.preventDefault();
-  chooseSuggest(b.getAttribute('data-field'), Number(b.getAttribute('data-idx')));
+  if(b){ e.preventDefault(); chooseSuggest(b.getAttribute('data-field'), Number(b.getAttribute('data-idx'))); return; }
+  handleSuggestAction(e);
 });
 suggestPanel.addEventListener('click', function(e){
   if(!suggestPanel.classList.contains('open')) return;
   var b = e.target.closest ? e.target.closest('.suggest-item') : null;
-  if(!b) return;
-  chooseSuggest(b.getAttribute('data-field'), Number(b.getAttribute('data-idx')));
+  if(b){ chooseSuggest(b.getAttribute('data-field'), Number(b.getAttribute('data-idx'))); return; }
+  handleSuggestAction(e);
 });
+var lastSuggestAct = {t: 0, el: null};
+function handleSuggestAction(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var el = t.closest('.suggest-retry') || t.closest('.suggest-mapick');
+  if(!el) return;
+  var now = Date.now();
+  if(el === lastSuggestAct.el && now - lastSuggestAct.t < 700){ e.preventDefault(); return; }   // pointerdown + click 중복 방지
+  lastSuggestAct = {t: now, el: el};
+  e.preventDefault();
+  if(el.classList.contains('suggest-retry')) retrySuggest(el.getAttribute('data-field') || activeField || 'origin', el.getAttribute('data-q'));
+  else startMapPick(el.getAttribute('data-field') || activeField || 'origin');
+}
+if(mapPickCancel){
+  mapPickCancel.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); cancelMapPick(); });
+}
 
 presetsEl.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.preset-chip') : null;
